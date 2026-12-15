@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!129 &1
+PlayerSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 26
+  productGUID: 2bd78823d55347809299815b0fe7e18c
+  companyName: getfers
+  productName: Bohemian Grove - Last Refill
+  defaultScreenWidth: 1280
+  defaultScreenHeight: 720
+  defaultIsNativeResolution: 1
+  fullscreenMode: 1
+  resizableWindow: 1
+  runInBackground: 0
+  usePlayerLog: 1
+  bundleVersion: 0.1.0
+  applicationIdentifier:
+    Standalone: com.getfers.bohemiangrove
+  scriptingBackend:
+    Standalone: 0
+  activeInputHandler: 0
+  colorSpace: 0

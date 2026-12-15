@@ -1,0 +1,1696 @@
+{
+  "labels": [
+    {
+      "id": "title",
+      "text": "LAST REFILL"
+    },
+    {
+      "id": "place",
+      "text": "MONTE RIO   /   SONOMA COUNTY, CA"
+    },
+    {
+      "id": "start",
+      "text": "New game"
+    },
+    {
+      "id": "quit",
+      "text": "Quit game"
+    },
+    {
+      "id": "resume",
+      "text": "Resume"
+    },
+    {
+      "id": "menu",
+      "text": "Return to title"
+    },
+    {
+      "id": "pause",
+      "text": "PAUSED"
+    },
+    {
+      "id": "controls",
+      "text": "WASD  Walk    •    Mouse  Look    •    E  Use    •    F  Flashlight\nCtrl  Crouch    •    Shift  Run    •    R  Robe    •    Esc  Pause"
+    },
+    {
+      "id": "advance",
+      "text": "Space / Click"
+    },
+    {
+      "id": "select",
+      "text": "↑ ↓   Enter  /  1–2"
+    },
+    {
+      "id": "fiction",
+      "text": "A fictional story. Headphones recommended."
+    },
+    {
+      "id": "vhs",
+      "text": "Tape noise"
+    },
+    {
+      "id": "bite",
+      "text": "Look down at the pancakes and take a bite"
+    },
+    {
+      "id": "sip",
+      "text": "Look down to the right and sip coffee"
+    },
+    {
+      "id": "later",
+      "text": "One week later. Evening."
+    },
+    {
+      "id": "tonight",
+      "text": "The next night."
+    },
+    {
+      "id": "road",
+      "text": "Monte Rio  /  10:43 PM"
+    },
+    {
+      "id": "prep",
+      "text": "Check three papers on the desk. Take the flashlight and robes."
+    },
+    {
+      "id": "ready",
+      "text": "Take the stairs down to the front door."
+    },
+    {
+      "id": "map",
+      "text": "Inspect the map"
+    },
+    {
+      "id": "print",
+      "text": "Inspect the lake photo"
+    },
+    {
+      "id": "letter",
+      "text": "Read the newsletter"
+    },
+    {
+      "id": "lamp",
+      "text": "Pick up the flashlight"
+    },
+    {
+      "id": "cloth",
+      "text": "Take both robes"
+    },
+    {
+      "id": "out",
+      "text": "Leave with Marcus"
+    },
+    {
+      "id": "hide",
+      "text": "Crouch in the tall bushes beside the gate  [Ctrl]"
+    },
+    {
+      "id": "convoy",
+      "text": "Stay hidden until the convoy passes."
+    },
+    {
+      "id": "hole",
+      "text": "Follow the fence to the right. Crawl under the torn section  [Ctrl]."
+    },
+    {
+      "id": "woods",
+      "text": "Follow the amber lanterns toward the lake.  [F] Light"
+    },
+    {
+      "id": "robe",
+      "text": "[R]  Put on the robe"
+    },
+    {
+      "id": "row",
+      "text": "Join the back row by the two torches."
+    },
+    {
+      "id": "join",
+      "text": "Stand still beside Marcus"
+    },
+    {
+      "id": "chase",
+      "text": "Run back along the trail  [Shift]. Avoid the beams. Crouch at the fence!"
+    },
+    {
+      "id": "hidden",
+      "text": "HIDDEN"
+    },
+    {
+      "id": "lost",
+      "text": "They saw us."
+    },
+    {
+      "id": "look",
+      "text": "Look through the upstairs window."
+    },
+    {
+      "id": "window",
+      "text": "Watch the black sedan"
+    },
+    {
+      "id": "watch",
+      "text": "Keep the sedan in sight."
+    },
+    {
+      "id": "door",
+      "text": "Go downstairs and open the front door."
+    },
+    {
+      "id": "open",
+      "text": "Ask what they want"
+    },
+    {
+      "id": "first",
+      "text": "Nobody spoke. Everyone turned to face the water at once."
+    },
+    {
+      "id": "second",
+      "text": "Two men carried something down to the shore."
+    },
+    {
+      "id": "third",
+      "text": "It was made of wood. About as long as I was tall."
+    },
+    {
+      "id": "fourth",
+      "text": "Even at that distance I could feel the heat on my face."
+    },
+    {
+      "id": "fifth",
+      "text": "The boat kept moving after they let go."
+    },
+    {
+      "id": "sixth",
+      "text": "Marcus shifted his weight. A twig snapped."
+    },
+    {
+      "id": "seventh",
+      "text": "“Those white sneakers. Who brought the kids?”"
+    },
+    {
+      "id": "shout",
+      "text": "“HEY! YOU TWO!”"
+    },
+    {
+      "id": "missing",
+      "text": "MISSING TEENAGERS"
+    },
+    {
+      "id": "names",
+      "text": "LEO, 17    /    MARCUS, 17"
+    },
+    {
+      "id": "last",
+      "text": "Last seen in Monte Rio, California."
+    },
+    {
+      "id": "end",
+      "text": "END OF TAPE"
+    },
+    {
+      "id": "street",
+      "text": "River Road"
+    },
+    {
+      "id": "dinerboard",
+      "text": "Diner bulletin board"
+    },
+    {
+      "id": "pole",
+      "text": "Outside Marcus’s house"
+    },
+    {
+      "id": "M",
+      "text": "Marcus"
+    },
+    {
+      "id": "L",
+      "text": "Leo"
+    },
+    {
+      "id": "N",
+      "text": "Leo  /  July"
+    },
+    {
+      "id": "board0",
+      "text": "PIE"
+    },
+    {
+      "id": "board1",
+      "text": "EGGS"
+    },
+    {
+      "id": "board2",
+      "text": "BACON"
+    },
+    {
+      "id": "board3",
+      "text": "SODA"
+    },
+    {
+      "id": "board4",
+      "text": "TOAST"
+    },
+    {
+      "id": "board5",
+      "text": "COFFEE"
+    },
+    {
+      "id": "board6",
+      "text": "MILK"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "diner",
+      "who": "M",
+      "text": "Hey, Leo. If I died and you had to unlock my phone, what would you try first?",
+      "next": "p1",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p1",
+      "who": "L",
+      "text": "Your birthday backwards.",
+      "next": "p2",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p2",
+      "who": "M",
+      "text": "Okay. I have to change something real quick.",
+      "next": "p3",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p3",
+      "who": "L",
+      "text": "You said you were gonna put that thing away when the food came.",
+      "next": "p4",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p4",
+      "who": "M",
+      "text": "I did. The food came and I put it away. Then I got a notification.",
+      "next": "p5",
+      "action": "bite",
+      "choices": []
+    },
+    {
+      "id": "p5",
+      "who": "N",
+      "text": "The syrup had soaked all the way through. Marcus hadn't touched his.",
+      "next": "p6",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p6",
+      "who": "M",
+      "text": "Remember my Reddit post? The one about the Denver airport?",
+      "next": "",
+      "action": "",
+      "choices": [
+        {
+          "next": "horse",
+          "text": "The giant blue horse with the red eyes?"
+        },
+        {
+          "next": "train",
+          "text": "The secret train under baggage claim?"
+        }
+      ]
+    },
+    {
+      "id": "horse",
+      "who": "M",
+      "text": "Yeah. Some guy replied with a picture of it at night. My mom saw it over my shoulder.",
+      "next": "p7",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p7",
+      "who": "M",
+      "text": "She goes, “Why are you looking at my high school mascot?” Just killed the whole mood.",
+      "next": "denver",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "train",
+      "who": "M",
+      "text": "Turns out that's just how you get to your gate. Someone posted his boarding pass to prove it.",
+      "next": "p8",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p8",
+      "who": "L",
+      "text": "I love that it took an investigation.",
+      "next": "denver",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "denver",
+      "who": "M",
+      "text": "Anyway, this account starts replying to every single comment. No profile pic. Made yesterday.",
+      "next": "p9",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p9",
+      "who": "L",
+      "text": "Let me guess. Works for the government. Can't tell you where.",
+      "next": "p10",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p10",
+      "who": "M",
+      "text": "Worse. Works at a rental car place. Says if a guy asks for two spare tires, he's going to Area 51.",
+      "next": "p11",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p11",
+      "who": "L",
+      "text": "Or he saw what they charge for roadside assistance.",
+      "next": "p12",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p12",
+      "who": "M",
+      "text": "That's exactly what I wrote! Look. Eleven upvotes.",
+      "next": "p13",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p13",
+      "who": "L",
+      "text": "You woke me up at two in the morning to ask how to spell “assistance.”",
+      "next": "p14",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p14",
+      "who": "M",
+      "text": "Twelve now.",
+      "next": "p15",
+      "action": "sip",
+      "choices": []
+    },
+    {
+      "id": "p15",
+      "who": "N",
+      "text": "The coffee was burnt. I drank it anyway. I was still tired from that phone call.",
+      "next": "p16",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p16",
+      "who": "M",
+      "text": "So I click through to his posts. It's all pictures of old buildings. Little symbols over the doors.",
+      "next": "p17",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p17",
+      "who": "M",
+      "text": "Compasses, squares. That letter G. You know, the Freemasons.",
+      "next": "",
+      "action": "",
+      "choices": [
+        {
+          "next": "uncle",
+          "text": "My uncle's a Mason. He sells bathroom tile."
+        },
+        {
+          "next": "sign",
+          "text": "There's one on the building next to the pharmacy."
+        }
+      ]
+    },
+    {
+      "id": "uncle",
+      "who": "M",
+      "text": "See, that's the perfect cover. Who's gonna ask him about work?",
+      "next": "p18",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p18",
+      "who": "L",
+      "text": "Do you want me to call him? He'll talk to you about grout for an hour.",
+      "next": "photo",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "sign",
+      "who": "M",
+      "text": "Exactly. Tell me what's weird about this one.",
+      "next": "p19",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p19",
+      "who": "L",
+      "text": "That's our pharmacy. Wait. That's my bike.",
+      "next": "photo",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "photo",
+      "who": "M",
+      "text": "Look at the reflection in the glass. Across the street.",
+      "next": "p20",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p20",
+      "who": "L",
+      "text": "That's this place. Same stupid neon pie.",
+      "next": "p21",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p21",
+      "who": "M",
+      "text": "All the way from Denver to Monte Rio in three clicks. Guy lives here, Leo.",
+      "next": "p22",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p22",
+      "who": "L",
+      "text": "It's a small town. You could just go outside and meet people.",
+      "next": "p23",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p23",
+      "who": "M",
+      "text": "Hang on. There's a whole album called “Summer help.” He worked up at the Grove.",
+      "next": "p24",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p24",
+      "who": "L",
+      "text": "Bohemian Grove? My mom did laundry for those guys one summer.",
+      "next": "p25",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p25",
+      "who": "M",
+      "text": "And you're telling me NOW?",
+      "next": "p26",
+      "action": "bite",
+      "choices": []
+    },
+    {
+      "id": "p26",
+      "who": "L",
+      "text": "Towels, Marcus. Off-white towels. What did you want me to say?",
+      "next": "p27",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p27",
+      "who": "M",
+      "text": "Did she ever mention an owl?",
+      "next": "p28",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p28",
+      "who": "N",
+      "text": "He turned the brightness up. I thought I was looking at a cliff until I saw the eyes.",
+      "next": "p29",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p29",
+      "who": "M",
+      "text": "That's a guy at the bottom. For scale. Thing's like forty feet tall.",
+      "next": "p30",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p30",
+      "who": "L",
+      "text": "It's right on the water. Is that a boat?",
+      "next": "p31",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p31",
+      "who": "M",
+      "text": "They put all their worries in it. Set it on fire. Then everybody gets to have a nice summer.",
+      "next": "p32",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p32",
+      "who": "M",
+      "text": "It's called the Cremation of Care. CEOs, politicians, all these rich old dudes in robes.",
+      "next": "",
+      "action": "",
+      "choices": [
+        {
+          "next": "care",
+          "text": "Can they burn my algebra grade while they're at it?"
+        },
+        {
+          "next": "sound",
+          "text": "Is there sound on that video?"
+        }
+      ]
+    },
+    {
+      "id": "care",
+      "who": "M",
+      "text": "You're seventeen, man. You can have a whole new identity by college.",
+      "next": "p33",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p33",
+      "who": "L",
+      "text": "You're seventeen too. You still need your mom to make dentist appointments.",
+      "next": "listen",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "sound",
+      "who": "M",
+      "text": "Yeah. Here, take the left one. The other one only works if you bite the wire.",
+      "next": "p34",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p34",
+      "who": "L",
+      "text": "I'll take your word for it.",
+      "next": "listen",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "listen",
+      "who": "N",
+      "text": "He held the phone up to my ear. For a second I thought a truck was backing up outside.",
+      "next": "p35",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p35",
+      "who": "L",
+      "text": "Wait. Play that bit again.",
+      "next": "p36",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p36",
+      "who": "M",
+      "text": "You know that sound, don't you?",
+      "next": "p37",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p37",
+      "who": "L",
+      "text": "Last July. We were sleeping on your deck and your dad said it was a foghorn.",
+      "next": "p38",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p38",
+      "who": "M",
+      "text": "My dad says a lot of stuff when he wants us to go back to sleep.",
+      "next": "p39",
+      "action": "sip",
+      "choices": []
+    },
+    {
+      "id": "p39",
+      "who": "M",
+      "text": "Opening night's next Friday. Seven days. We could actually see it.",
+      "next": "p40",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p40",
+      "who": "L",
+      "text": "There it is.",
+      "next": "p41",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p41",
+      "who": "M",
+      "text": "Just the two of us. Get in, stand at the back, watch the boat. Then straight home.",
+      "next": "",
+      "action": "",
+      "choices": [
+        {
+          "next": "afraid",
+          "text": "What if somebody knows us?"
+        },
+        {
+          "next": "proof",
+          "text": "You're gonna post us on Reddit, aren't you?"
+        }
+      ]
+    },
+    {
+      "id": "afraid",
+      "who": "M",
+      "text": "Who? Your tile uncle?",
+      "next": "p42",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p42",
+      "who": "L",
+      "text": "People who live here work there. You just showed me one.",
+      "next": "p43",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p43",
+      "who": "M",
+      "text": "Okay. Fair. Hoods up. And if you want to leave, we leave.",
+      "next": "why",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "proof",
+      "who": "M",
+      "text": "I was thinking a tasteful documentary. Six parts. Maybe a podcast.",
+      "next": "p44",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p44",
+      "who": "L",
+      "text": "Marcus.",
+      "next": "p45",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p45",
+      "who": "M",
+      "text": "Okay. No pictures. I'll leave my phone at the house. You can check my pockets.",
+      "next": "why",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "why",
+      "who": "L",
+      "text": "Why do you even want to go this bad?",
+      "next": "p46",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p46",
+      "who": "M",
+      "text": "Remember that summer we tried to walk to the ocean?",
+      "next": "p47",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p47",
+      "who": "L",
+      "text": "We made it to the gas station. You bought a hot dog and threw up.",
+      "next": "p48",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p48",
+      "who": "M",
+      "text": "Yeah. And we still talk about it. Next summer you'll be gone. I just want one more of those.",
+      "next": "p49",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p49",
+      "who": "N",
+      "text": "He'd known about the move for a month. That was the first time he'd mentioned it.",
+      "next": "p50",
+      "action": "bite",
+      "choices": []
+    },
+    {
+      "id": "p50",
+      "who": "L",
+      "text": "You're paying for breakfast.",
+      "next": "p51",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p51",
+      "who": "M",
+      "text": "Does that mean yes?",
+      "next": "",
+      "action": "",
+      "choices": [
+        {
+          "next": "promise",
+          "text": "Yes. But if either of us says “ocean,” we're out."
+        },
+        {
+          "next": "shoes",
+          "text": "Friday. And please wear something besides those white sneakers."
+        }
+      ]
+    },
+    {
+      "id": "promise",
+      "who": "M",
+      "text": "Ocean. Got it. No questions asked.",
+      "next": "p52",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p52",
+      "who": "L",
+      "text": "Both of us. You don't get to stay for the ending.",
+      "next": "bill",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "shoes",
+      "who": "M",
+      "text": "These are my good shoes!",
+      "next": "p53",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p53",
+      "who": "L",
+      "text": "Yeah. I could see them from Denver.",
+      "next": "bill",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "bill",
+      "who": "M",
+      "text": "Friday at my place, then. I'll get the robes. You bring batteries.",
+      "next": "p54",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p54",
+      "who": "L",
+      "text": "Fine. Give me the check. You left your wallet at home again, didn't you?",
+      "next": "p55",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p55",
+      "who": "M",
+      "text": "I can get us twelve percent off if we tell her it's your birthday.",
+      "next": "p56",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p56",
+      "who": "N",
+      "text": "I kept the receipt. For a long time that was the only way I could remember what day it started.",
+      "next": "",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "week",
+      "who": "M",
+      "text": "Come upstairs. Oh. You're upstairs. Sorry. I've been watching the street.",
+      "next": "p57",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p57",
+      "who": "L",
+      "text": "Did you get any sleep at all?",
+      "next": "p58",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p58",
+      "who": "M",
+      "text": "Some. I printed everything before he could delete it. It's spread out on the desk.",
+      "next": "p59",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p59",
+      "who": "L",
+      "text": "He deleted them?",
+      "next": "p60",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p60",
+      "who": "M",
+      "text": "His whole account. Anyway, take a look. I'll get changed.",
+      "next": "",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "map",
+      "who": "N",
+      "text": "A photocopy of a hand-drawn map. Marcus had gone over the pencil lines in red ink.",
+      "next": "p61",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p61",
+      "who": "N",
+      "text": "A row of circles led to the lake. Someone had written “Listen here” beside the last one.",
+      "next": "p62",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p62",
+      "who": "L",
+      "text": "What's this big blank spot in the middle?",
+      "next": "p63",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p63",
+      "who": "M",
+      "text": "That's where I spilled the milk.",
+      "next": "p64",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p64",
+      "who": "L",
+      "text": "Great. So we know exactly where the milk is.",
+      "next": "p64_0",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p64_0",
+      "who": "L",
+      "text": "There's a date here. July, nineteen eighty-nine. Where'd you even find this?",
+      "next": "p64_1",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p64_1",
+      "who": "M",
+      "text": "Inside a library book. Local history section. I went in to use the printer and it was sticking out of the spine.",
+      "next": "p64_2",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p64_2",
+      "who": "L",
+      "text": "So, what, you just took it?",
+      "next": "p64_3",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p64_3",
+      "who": "M",
+      "text": "No, I put it back. I even put it back on the same page. One hundred and twelve.",
+      "next": "p64_4",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p64_4",
+      "who": "L",
+      "text": "You remember the page number?",
+      "next": "p64_5",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p64_5",
+      "who": "M",
+      "text": "It's how much I had left in my checking account. A dollar twelve.",
+      "next": "",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "letter",
+      "who": "N",
+      "text": "An old staff newsletter. The photo showed a dozen kids our age in white aprons, squinting into the sun.",
+      "next": "p65",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p65",
+      "who": "N",
+      "text": "Someone had drawn a line through one face. I held the page up to the lamp.",
+      "next": "p66",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p66",
+      "who": "N",
+      "text": "It was a crease. I'd been here three minutes and I was already seeing things.",
+      "next": "p67",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p67",
+      "who": "M",
+      "text": "My dad's the short one. Second from the left.",
+      "next": "p68",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p68",
+      "who": "L",
+      "text": "Did you ask him about the boat?",
+      "next": "p69",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p69",
+      "who": "M",
+      "text": "He said the lake's a lot shallower than it looks.",
+      "next": "p69_0",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p69_0",
+      "who": "L",
+      "text": "Hold on. He's wearing that watch. The one you broke when we went tubing.",
+      "next": "p69_1",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p69_1",
+      "who": "M",
+      "text": "I didn't break it. He said it was waterproof.",
+      "next": "p69_2",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p69_2",
+      "who": "L",
+      "text": "You ran over it with a cooler.",
+      "next": "p69_3",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p69_3",
+      "who": "M",
+      "text": "Read the little caption under the picture.",
+      "next": "p69_4",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p69_4",
+      "who": "N",
+      "text": "“Our summer boys. Thank you for keeping the river clean.” Below that were eleven names.",
+      "next": "p69_5",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p69_5",
+      "who": "L",
+      "text": "Hang on. Twelve kids. Eleven names.",
+      "next": "p69_6",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p69_6",
+      "who": "M",
+      "text": "I know. Dad's the one they left out.",
+      "next": "",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "print",
+      "who": "N",
+      "text": "A photograph of the lake, printed in strips because the printer was running out of ink.",
+      "next": "p70",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p70",
+      "who": "N",
+      "text": "There were two pale dots on the far bank. They looked like a pair of eyes.",
+      "next": "p71",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p71",
+      "who": "L",
+      "text": "Can you zoom in on the original?",
+      "next": "p72",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p72",
+      "who": "M",
+      "text": "Tried. They're shoes. It's just somebody standing there.",
+      "next": "p73",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p73",
+      "who": "N",
+      "text": "I turned the page over. On the back, in Marcus's handwriting, was my new address.",
+      "next": "p73_0",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p73_0",
+      "who": "L",
+      "text": "Why do you have my address written down?",
+      "next": "p73_1",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p73_1",
+      "who": "M",
+      "text": "I was going to send you something. Now you've ruined it.",
+      "next": "p73_2",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p73_2",
+      "who": "L",
+      "text": "I'm not moving for another ten months.",
+      "next": "p73_3",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p73_3",
+      "who": "M",
+      "text": "Yeah, well. Once you leave, I'm gonna be the only person under sixty on this street. I'll have a lot of time to write.",
+      "next": "p73_4",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p73_4",
+      "who": "N",
+      "text": "I folded the picture along the white lines and put it back where I found it.",
+      "next": "",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "lamp",
+      "who": "L",
+      "text": "These batteries are warm.",
+      "next": "p74",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p74",
+      "who": "M",
+      "text": "I tried it out in the closet. If it gets dim just give it a second.",
+      "next": "",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "cloth",
+      "who": "M",
+      "text": "Mom thinks we're doing a play.",
+      "next": "p75",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p75",
+      "who": "L",
+      "text": "Why does mine smell like dryer sheets?",
+      "next": "p76",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p76",
+      "who": "M",
+      "text": "Because I'm a good friend and I washed it.",
+      "next": "",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "out",
+      "who": "L",
+      "text": "Last chance to just rent a movie.",
+      "next": "p77",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p77",
+      "who": "M",
+      "text": "You know what's funny? I'm actually a little nervous now.",
+      "next": "p78",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p78",
+      "who": "L",
+      "text": "Good. You can carry the bag.",
+      "next": "",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "arrival",
+      "who": "M",
+      "text": "Down. There's another one coming.",
+      "next": "p79",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p79",
+      "who": "N",
+      "text": "The last of the daylight had gone by the time we got there. All I could smell was hot rubber.",
+      "next": "",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "passed",
+      "who": "L",
+      "text": "Did you see who was in the back?",
+      "next": "p80",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p80",
+      "who": "M",
+      "text": "All I saw was my own face. Come on. Fence goes off to the right.",
+      "next": "p80_0",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p80_0",
+      "who": "N",
+      "text": "We waited for the sound of the tires to fade. A moth kept banging against the glass of a little yellow lamp.",
+      "next": "p80_1",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p80_1",
+      "who": "L",
+      "text": "Marcus. Whatever happens tonight, don't make a joke if somebody asks us a question.",
+      "next": "p80_2",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p80_2",
+      "who": "M",
+      "text": "I don't do that.",
+      "next": "p80_3",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p80_3",
+      "who": "L",
+      "text": "You told the school nurse you were allergic to school.",
+      "next": "p80_4",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p80_4",
+      "who": "M",
+      "text": "I had a rash. It went away in June. You do the math.",
+      "next": "",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "inside",
+      "who": "N",
+      "text": "For the first hundred feet we could still hear the cars. Then it was just our feet and that long, low note.",
+      "next": "p81",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p81",
+      "who": "M",
+      "text": "If I get too far ahead, just follow the little orange lights.",
+      "next": "",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "hollow",
+      "who": "N",
+      "text": "There was a black hollow in one of the trees. The sound seemed to be coming from inside it.",
+      "next": "p82",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p82",
+      "who": "L",
+      "text": "Do you hear it too?",
+      "next": "p83",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p83",
+      "who": "M",
+      "text": "Yeah. Feel the ground.",
+      "next": "p84",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p84",
+      "who": "N",
+      "text": "I could feel it through the soles of my shoes.",
+      "next": "",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "ridge",
+      "who": "M",
+      "text": "Wait. There's water through the trees.",
+      "next": "p85",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p85",
+      "who": "L",
+      "text": "I thought it'd be bigger.",
+      "next": "p86",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p86",
+      "who": "M",
+      "text": "That's just the reflection of the fire. The water goes all the way back.",
+      "next": "",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "worn",
+      "who": "M",
+      "text": "Is mine straight?",
+      "next": "p87",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p87",
+      "who": "L",
+      "text": "It's on backwards. Here.",
+      "next": "p88",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p88",
+      "who": "M",
+      "text": "Back row. Just do what they do.",
+      "next": "",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "caughtWord",
+      "who": "L",
+      "text": "Ocean. Marcus, ocean.",
+      "next": "p89",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p89",
+      "who": "M",
+      "text": "I know. I heard you the first time.",
+      "next": "",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "caughtShoe",
+      "who": "L",
+      "text": "I told you about those shoes.",
+      "next": "p90",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p90",
+      "who": "M",
+      "text": "Leo. He's looking right at us.",
+      "next": "",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "night",
+      "who": "N",
+      "text": "I told Mom I was staying at Marcus's again. I didn't tell her neither of us had slept since Friday.",
+      "next": "p91",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p91",
+      "who": "M",
+      "text": "I keep thinking about the guy who turned around. He looked so normal.",
+      "next": "p92",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p92",
+      "who": "L",
+      "text": "Did you tell your dad?",
+      "next": "p93",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p93",
+      "who": "M",
+      "text": "I was going to. Then he asked me if we'd had fun at the movies.",
+      "next": "p94",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p94",
+      "who": "L",
+      "text": "What did you say?",
+      "next": "p95",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p95",
+      "who": "M",
+      "text": "That the ending sucked.",
+      "next": "p95_0",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p95_0",
+      "who": "N",
+      "text": "On the carpet between us was a grocery bag with both robes stuffed inside. One of the sleeves was still wet.",
+      "next": "p95_1",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p95_1",
+      "who": "L",
+      "text": "Did you get in the water last night?",
+      "next": "p95_2",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p95_2",
+      "who": "M",
+      "text": "No. Why?",
+      "next": "p95_3",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p95_3",
+      "who": "L",
+      "text": "Look at your sleeve.",
+      "next": "p95_4",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p95_4",
+      "who": "M",
+      "text": "That's yours. Mine's the one with the safety pin.",
+      "next": "p95_5",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p95_5",
+      "who": "N",
+      "text": "I wanted to tell him I hadn't gone near the water either. I couldn't remember the last few seconds before we ran.",
+      "next": "p96",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p96",
+      "who": "N",
+      "text": "A motor was running outside. Every few seconds it made the window buzz in its frame.",
+      "next": "",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "car",
+      "who": "L",
+      "text": "That car across the street. How long has it been there?",
+      "next": "p97",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p97",
+      "who": "M",
+      "text": "Since before we ate. Why?",
+      "next": "p98",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p98",
+      "who": "L",
+      "text": "It's still running. No lights.",
+      "next": "p99",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p99",
+      "who": "M",
+      "text": "Maybe they're waiting for somebody.",
+      "next": "p100",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p100",
+      "who": "N",
+      "text": "A little cloud came out of the exhaust, flattened against the curb and disappeared.",
+      "next": "",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "waited",
+      "who": "N",
+      "text": "I counted thirty more of those little clouds. Nobody got in. Nobody got out.",
+      "next": "p101",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p101",
+      "who": "L",
+      "text": "Where's your dad?",
+      "next": "p102",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p102",
+      "who": "M",
+      "text": "Night shift. He left at six.",
+      "next": "",
+      "action": "",
+      "choices": [
+        {
+          "next": "call",
+          "text": "Try calling him."
+        },
+        {
+          "next": "plate",
+          "text": "Can you make out the plate?"
+        }
+      ]
+    },
+    {
+      "id": "call",
+      "who": "M",
+      "text": "It went straight to voicemail. It always does down there.",
+      "next": "p103",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p103",
+      "who": "N",
+      "text": "His phone made a little click. It sounded exactly like a car door unlocking.",
+      "next": "down",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "plate",
+      "who": "M",
+      "text": "There's a tree in the way. I can't see the last three.",
+      "next": "p104",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p104",
+      "who": "N",
+      "text": "Marcus leaned in beside me. The window stopped rattling for a second.",
+      "next": "down",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "down",
+      "who": "L",
+      "text": "I'm going downstairs. I'll just ask from the porch.",
+      "next": "p105",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p105",
+      "who": "M",
+      "text": "Leo, wait. I'll come with you.",
+      "next": "p106",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p106",
+      "who": "N",
+      "text": "I remember how carefully I put my cup down. I didn't want to leave a ring on the table.",
+      "next": "",
+      "action": "",
+      "choices": []
+    }
+  ]
+}
