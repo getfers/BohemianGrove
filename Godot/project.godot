@@ -2,9 +2,9 @@ config_version=5
 
 [application]
 config/name="Bohemian Grove - Last Refill"
-config/version="1.0"
+config/version="1.1"
 run/main_scene="res://game.tscn"
-config/features=PackedStringArray("4.5", "GL Compatibility")
+config/features=PackedStringArray("4.5", "Forward Plus")
 boot_splash/bg_color=Color(0.018, 0.02, 0.03, 1)
 boot_splash/show_image=false
 
@@ -18,8 +18,13 @@ window/stretch/aspect="keep"
 window/vsync/vsync_mode=1
 
 [rendering]
-renderer/rendering_method="gl_compatibility"
+renderer/rendering_method="forward_plus"
+rendering_device/fallback_to_opengl3=true
+lights_and_shadows/positional_shadow/soft_shadow_filter_quality=3
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=3
+environment/volumetric_fog/volume_size=96
+environment/volumetric_fog/volume_depth=96
 renderer/rendering_method.mobile="gl_compatibility"
 environment/defaults/default_clear_color=Color(0.03, 0.04, 0.06, 1)
 textures/default_filters/use_nearest_mipmap_filter=false
-lights_and_shadows/positional_shadow/atlas_size=2048
+lights_and_shadows/positional_shadow/atlas_size=4096

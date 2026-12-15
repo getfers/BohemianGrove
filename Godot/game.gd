@@ -71,6 +71,8 @@ func _ready():
 	torch.light_color=Color(1,.919,.758)
 	torch.shadow_enabled=true
 	torch.shadow_bias=.046
+	torch.shadow_blur=1.63
+	torch.light_volumetric_fog_energy=3.2
 	torch.hide()
 	audio=Mixer.new()
 	add_child(audio)
@@ -86,6 +88,13 @@ func smoke_test():
 	if state!="diner" or node_id!="diner" or not dial.visible or audio.clip("diner",true).data.is_empty():
 		get_tree().quit(1)
 		return
+	# Exercise the other material sets and environment shaders in the exported pack.
+	for area in ["house","gate","trail","ritual","home"]:
+		go(area)
+		await get_tree().create_timer(.25).timeout
+		if state!=area or not is_instance_valid(stage):
+			get_tree().quit(1)
+			return
 	print("Last Refill startup OK")
 	exit_game()
 
@@ -198,7 +207,7 @@ func press(key):
 				if hover=="bite":stage.plates.pop_back().hide()
 				else:stage.coffee.position.y-=.034
 				yaw=0
-				pitch=8
+				pitch=4
 				pose(0,true)
 				next(n.next)
 		elif has_choices():
@@ -284,7 +293,7 @@ func place(x,y,z,a=0.,b=0.,sit=false):
 	crouch=false
 	dist=0.
 	stride=0.
-	cam.fov=57 if sit else 66
+	cam.fov=32 if sit else 66
 	pose(0,true)
 
 func pose(dt,snap=false):
@@ -327,7 +336,7 @@ func go(destination):
 			robes=false
 			papers=0
 			stage.diner()
-			place(0,0,-1.035,0,8,true)
+			place(0,0,-1.035,0,4,true)
 			audio.loop("diner",.81)
 			talk("diner","week")
 		"house","home":
@@ -395,7 +404,7 @@ func go(destination):
 				place(0,0,-.076,0,4)
 			else:
 				stage.outside()
-				if cut==0:place(-3,0,13,34)
+				if cut==0:place(-3,0,13,31,-5)
 				else:place(4,0,19.89)
 			cam.fov=57 if cut==0 else 47
 			caption=t(["street","dinerboard","pole"][cut])
@@ -421,10 +430,11 @@ func use_item(key):
 			talk("out","leave")
 		"window":
 			stage.things.erase(key)
-			place(0,3,1.32,0,20)
+			place(0,3,1.32,0,27)
 			# Cut to the far edge of the porch roof while watching the car.
-			cam.position.z=-9.34
-			cam.fov=34
+			cam.position.z=-12.16
+
+			cam.fov=46
 			talk("car","watch")
 		"open":go("porch")
 		"join":go("ritual")
@@ -480,6 +490,7 @@ func tick(dt):
 				if ch in [".","!","?",",","…"]:delay+=.099
 				elif ch!=" ":sound=true
 			if sound:audio.play("tick",.52,1.08 if n.who=="M" else .89)
+		if seated:cam.fov=lerpf(cam.fov,57. if meal() else 32.,1.-exp(-dt*5))
 		if meal():
 			task=n.action
 			pose(dt)
@@ -553,7 +564,8 @@ func update_area(dt):
 	if state in ["house","home"]:
 		if looking:
 			task="watch"
-			cam.position.z=-9.34
+			cam.position.z=-12.16
+
 			yaw=clampf(yaw,-30,30)
 			pitch=clampf(pitch,4,36)
 			if rad_to_deg((-cam.basis.z).angle_to(stage.sedan.position+Vector3.UP-cam.position))<17:watching+=dt
@@ -658,9 +670,16 @@ func ceremony(dt):
 		stage.carry[j].position=v(p.x+side*1.121,0,-p.z-.65)
 		stage.carry[j].rotation_degrees=Vector3(17*b,180+side*64*b,0)
 	stage.witness.rotation_degrees.y=lerpf(188,323,smoothstep(94,99,clock))
+	var near=smoothstep(98,108,clock)
+	stage.witness.position=v(1.94-.964*near,0,z+2.7-1.42*near)
+	if clock>=103:
+		var reveal=smoothstep(105.4,107.3,clock)
+		yaw=lerpf(-39,37,reveal)
+		pitch=lerpf(44,4,reveal)
+		cam.fov=lerpf(68,39,reveal)
 	stage.friend.position.x=-.994+.231*smoothstep(92,94,clock)
 	fx.set_shader_parameter("stress",clampf(.11+clock*.005+.14*sin(clock*.2),0,1))
-	cam.fov=lerpf(48,34,smoothstep(0,40,clock)) if clock<103 else 68.
+	if clock<103:cam.fov=lerpf(48,34,smoothstep(0,40,clock))
 	if beat<TIMES.size() and clock>=TIMES[beat]:
 		match beat:
 			1:audio.play("horn")
@@ -670,7 +689,7 @@ func ceremony(dt):
 			5:audio.play("twig")
 			6:
 				yaw=-39
-				pitch=26
+				pitch=44
 			7:audio.play("sting",.58)
 		caption=t(CUES[beat])
 		beat+=1
@@ -703,6 +722,8 @@ func porch():
 			man.rotation_degrees=Vector3(0,k*4,k*2)
 			man.get_node("Left").rotation_degrees.x=k*18
 			man.get_node("Right").rotation_degrees.x=-k*18
+			man.get_node("Sleeve-1").rotation_degrees.x=-4-k*12
+			man.get_node("Sleeve1").rotation_degrees.x=-4+k*12
 		fx.set_shader_parameter("stress",time*.13)
 	if clock>=8.33:go("black")
 

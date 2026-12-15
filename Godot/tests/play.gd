@@ -16,6 +16,7 @@ func check(ok,msg):
 func shot(tag):
 	if not shots or branch!=0:return
 	g.refresh()
+	for step in 5:await process_frame
 	await process_frame
 	await RenderingServer.frame_post_draw
 	var pic=root.get_texture().get_image()
@@ -100,6 +101,12 @@ func run():
 		g.tick(4)
 		dialogue()
 		check(g.state=="gate","perimeter")
+		if shots:
+			g.pitch=-14
+			g.yaw=-15
+			g.pose(.1,true)
+			await shot("tower")
+			g.pitch=6
 		move_to(g.GATE+6,-5,true)
 		g.yaw=-44
 		g.pose(.1,true)
@@ -129,6 +136,7 @@ func run():
 		for i in 115:
 			g.tick(1.)
 			if i==75:await shot("ritual")
+			if i==108:await shot("witness")
 		check(g.node_id==("caughtWord" if branch==0 else "caughtShoe"),"dialogue callback")
 		dialogue()
 		check(g.state=="hunt" and g.stage.offering.visible,"chase")

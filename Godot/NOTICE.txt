@@ -1,5 +1,8 @@
 Bohemian Grove - Last Refill
 Game engine: Godot Engine 4.5.1. https://godotengine.org/license/
 Open the Credits screen in the game to read the engine and third-party notices.
-Game fiction, procedural sound and geometry by the Last Refill project.
+Game fiction, procedural sound, environments, clothing and materials by the Last Refill project.
+Head geometry adapted from MakeHuman CC0 1.0 base mesh and male macro targets (Manuel Bastioni, Data Collection AB, Joel Palmius and Jonas Hauquier).
+https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482
+https://creativecommons.org/publicdomain/zero/1.0/
 No voice acting or recordings of real ceremonies are used.

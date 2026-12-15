@@ -45,19 +45,50 @@ func group(p=Vector3.ZERO,parent=null):
 	t.position=p
 	return t
 
+static var maps={}
+const TYPES=["plaster","bark","water","stone","laminate","wood","fabric","asphalt","steel","leather","hair","siding","needles","fern"]
+const TILING=[.49,.54,.32,.4,1.3,.58,2.4,.27,.68,2.3,4.4,.415,.68,1.]
+const RELIEF=[.1,.77,.32,.58,.085,.28,.053,.39,.026,.067,.088,.18,.39,0.]
+
+func texture_for(kind):
+	if not maps.has(kind):
+		var raw=FileAccess.get_file_as_bytes("res://generated/"+TYPES[kind]+".texbin")
+		var img=Image.create_from_data(256,256,false,Image.FORMAT_RGB8,raw)
+		img.convert(Image.FORMAT_RGBA8)
+		img.generate_mipmaps()
+		maps[kind]=ImageTexture.create_from_image(img)
+	return maps[kind]
+
 func paint(c,kind=0):
+	if kind==0:
+		if c in [WOOD,0x56352a,0x916742,0x915c3a,0x845d43,0x865938,0x794832,0x544943]:kind=5
+		elif c in [RED,0x571e1a]:kind=9
+		elif c in [0x675a49,0x665145,0x665b4c]:kind=3
+		elif c in [0x172b3e,0x303641,0x13141a,0x313743,0x21232a,0xa7a29a,0xb6b8ad,0x969da4]:kind=8
+		elif c in [CREAM,0xe9c291,0x262525]:kind=13
+		elif c in [0x673740,0x4c4944,0x79604c,0x7d6855]:kind=6
 	var key=int(c)+kind*16777216
-	if paints.has(key): return paints[key]
+	if paints.has(key):return paints[key]
 	var m
 	if kind==4:
 		m=StandardMaterial3D.new()
 		m.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
 		m.albedo_color=col(c)
+		m.emission_enabled=true
+		m.emission=col(c)
+		m.emission_energy_multiplier=1.35
 	else:
+		var tile=4 if kind==13 else 13 if kind==14 else kind
 		m=ShaderMaterial.new()
 		m.shader=SURFACE
 		m.set_shader_parameter("pigment",col(c))
-		m.set_shader_parameter("kind",float(kind))
+		m.set_shader_parameter("kind",kind)
+		m.set_shader_parameter("maps",texture_for(tile))
+		m.set_shader_parameter("frequency",TILING[tile])
+		m.set_shader_parameter("bump",RELIEF[tile])
+		if env and env.fog_density>=.014:
+			m.set_shader_parameter("haze",env.fog_light_color)
+			m.set_shader_parameter("density",env.fog_density*.81)
 	paints[key]=m
 	return m
 
@@ -113,9 +144,30 @@ func lamp(p,c,r,e,parent=null):
 	l.position=p
 	l.light_color=col(c)
 	l.omni_range=r
-	l.omni_attenuation=1.28
+	l.omni_attenuation=1.58
 	l.light_energy=e
+	l.light_volumetric_fog_energy=.43
 	return l
+
+func shadows(l,width=1.45):
+	l.shadow_enabled=true
+	l.shadow_blur=width
+	l.shadow_bias=.046
+	l.shadow_normal_bias=.63
+	return l
+
+func pool(p,c,r,e,angle,parent=null):
+	var l=SpotLight3D.new()
+	(parent if parent else self).add_child(l)
+	l.position=p
+	l.rotation_degrees.x=-90
+	l.spot_range=r
+	l.spot_angle=angle
+	l.spot_angle_attenuation=1.48
+	l.light_color=col(c)
+	l.light_energy=e
+	l.light_volumetric_fog_energy=5.1
+	return shadows(l)
 
 func sky(fog,amb,density,energy=.63):
 	rng.seed=11987
@@ -133,13 +185,36 @@ func sky(fog,amb,density,energy=.63):
 	env.fog_light_color=col(fog)
 	env.fog_light_energy=1.
 	env.fog_sky_affect=.8
+	env.tonemap_mode=Environment.TONE_MAPPER_FILMIC
+	env.tonemap_exposure=1.23
+	env.tonemap_white=4.4
+	env.glow_enabled=true
+	env.glow_intensity=.73
+	env.glow_bloom=.045
+	env.glow_hdr_threshold=.91
+	if RenderingServer.get_current_rendering_method()=="forward_plus":
+		env.volumetric_fog_enabled=true
+		env.volumetric_fog_density=.008 if density<.014 else .013
+		env.volumetric_fog_length=51
+		env.volumetric_fog_anisotropy=.32
+		env.volumetric_fog_albedo=Color(.81,.851,.96)
+		env.volumetric_fog_ambient_inject=0.
+		env.volumetric_fog_temporal_reprojection_amount=.76
+		env.ssr_enabled=true
+		env.ssr_max_steps=72
+		env.ssr_depth_tolerance=.22
+		env.ssao_enabled=true
+		env.ssao_radius=.74
+		env.ssao_intensity=2.35
+		env.ssao_light_affect=.47
 	moon=DirectionalLight3D.new()
 	add_child(moon)
-	moon.rotation_degrees=Vector3(-52,33,0)
-	moon.light_color=col(0x9caee0)
+	moon.rotation_degrees=Vector3(-42,33,0)
+	moon.light_color=col(0x819acd)
 	moon.light_energy=.24
-	moon.shadow_enabled=true
-	moon.directional_shadow_max_distance=36
+	moon.light_volumetric_fog_energy=.11
+	shadows(moon,1.72)
+	moon.directional_shadow_max_distance=39
 	moon.directional_shadow_mode=DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 
 func item(key,o,offset=Vector3.ZERO):
@@ -147,67 +222,38 @@ func item(key,o,offset=Vector3.ZERO):
 	o.set_meta("aim",offset)
 	return o
 
+var cast=preload("res://cast.gd").new()
+
 func human(p,angle=0,style="marcus",parent=null):
-	var t=group(p,parent)
-	t.rotation_degrees.y=angle
-	var robe=style in ["hood","white"]
-	var suit=style=="suit"
-	var jacket=0x251e25 if robe else 0x14141a if suit else 0x38545c if style=="marcus" else 0x783c27
-	var skin=0x976048 if suit else 0xc98d68
-	var hair=0x382323 if style!="leo" else 0x8c5a35
-	for i in [-1,1]:
-		var leg=group(v(.116*i,.89,0),t)
-		leg.name="Left" if i==-1 else "Right"
-		box(v(0,-.415,0),v(.173,.82,.211),DARK if suit else 0x293444,leg)
-		box(v(0,-.816,-.057),v(.177,.133,.322),CREAM if style in ["marcus","white"] else DARK,leg)
-		box(v(0,-.862,-.057),v(.185,.044,.33),0xeeeeea if style=="white" else DARK,leg)
-		var arm=group(v(.256*i,1.379,0),t)
-		arm.name="Sleeve"+str(i)
-		arm.rotation_degrees=Vector3(-8,0,i*8)
-		cone(v(0,-.564,0),.156,.626,1.15,1.23,jacket,arm)
-		ball(v(0,-.61,0),v(.115,.19,.139),DARK if robe else skin,arm)
-	cone(v(0,.82,0),.446,.648,1.378,.596,jacket,t)
-	if robe:
-		cone(v(0,.136,0),.824,1.222,.621,.811,jacket,t)
-		cone(v(0,1.318,0),.728,.36,.606,.82,jacket,t)
-		cone(v(0,1.66,0),.441,.334,.14,.95,jacket,t)
-		ball(v(0,1.6,-.156),v(.31,.382,.14),0x080709,t)
-		cone(v(0,.98,0),.631,.044,.99,.846,0xb58850,t)
-		for i in [-1,1]:
-			box(v(i*.041,.838,-.273),v(.024,.369,.021),0x9a7849,t).rotation_degrees.z=i*11
-		rod(v(0,1.367,-.285),.108,.045,0xa78347,t).rotation_degrees.x=90
-	else:
-		rod(v(0,1.489,0),.16,.19,skin,t)
-		var head=group(v(0,1.646,-.023),t)
-		head.name="Head"
-		cone(v(0,-.167,0),.18,.19,1.64,1.12,skin,head)
-		cone(v(0,.023,0),.295,.137,.86,1.12,skin,head)
-		ball(v(0,.131,.025),v(.345,.193,.374),hair,head)
-		for j in range(-2,3):
-			ball(v(.063*j,.111+.01*j,-.11+.012*abs(j)),v(.112,.111,.122),hair,head)
-		for i in [-1,1]:
-			ball(v(i*.145,-.028,0),v(.049,.086,.061),skin,head)
-			ball(v(i*.064,.004,-.142),v(.061,.022,.021),0xd9bf9f,head)
-			ball(v(i*.061,.004,-.153),v(.022,.023,.013),0x252126,head)
-			box(v(i*.064,.039,-.147),v(.077,.015,.022),hair,head).rotation_degrees.z=i*6
-			box(v(i*.064,1.4,-.17),v(.073,.151,.031),CREAM if suit else 0x648481,t).rotation_degrees.z=-i*33
-		ball(v(0,-.038,-.16),v(.044,.075,.045),skin,head)
-		box(v(0,-.093,-.141),v(.092,.012,.024),0x75392e,head)
-		for j in 4:ball(v(0,1.28-j*.118,-.175),Vector3.ONE*.022,CREAM,t)
-		if suit:box(v(0,1.259,-.186),v(.058,.367,.017),0x26202b,t)
-	return t
+	return cast.make(self,p,angle,style,parent)
 
 func vehicle(p,angle,suv):
 	var t=group(p)
 	t.rotation_degrees.y=angle
-	box(v(0,.629,0),v(1.945,.717,4.87),0x13141a,t)
-	box(v(0,1.213,-.41 if suv else 0),v(1.77,.878 if suv else .58,3.535 if suv else 2.71),0x303641,t)
-	box(v(0,1.667 if suv else 1.526,-.41 if suv else 0),v(1.838,.109,3.61 if suv else 2.77),DARK,t)
+	cast.stage=self
+	var coat=0x323340 if suv else 0x383740
+	var roof=1.732 if suv else 1.49
+	var offset=.339 if suv else .135
+	var length=1.84 if suv else 1.521
+	var top=1.548 if suv else .984
+	cast.rings(t,[[.267,.882,2.218],[.335,.944,2.39],[.49,.986,2.441],[.719,.994,2.424],[.794,.968,2.414],[.878,.942,2.314],[.926,.925,1.888],[.962,.913,1.66]],coat,0,8,56)
+	cast.rings(t,[[.867,.921,length+.08,offset],[.955,.922,length,offset],[roof-.077,.777,top,offset+.109],[roof-.018,.743,top-.116,offset+.109]],0x151d27,0,8,48)
+	cast.rings(t,[[roof-.086,.786,top+.018,offset+.109],[roof-.033,.769,top-.026,offset+.109],[roof,.657,top-.156,offset+.109]],coat,0,8,48)
+	cast.rings(t,[[.411,.995,2.443],[.489,.999,2.455],[.517,.996,2.437]],0x171820,0,8,48)
 	for i in [-1,1]:
-		box(v(.963*i,.91,0),v(.063,.048,4.8),0xa7a29a,t)
-		box(v(.886*i,1.233,0),v(.061,.65,.14),DARK,t)
-		box(v(.653*i,.743,2.447),v(.483,.183,.042),CREAM if suv else 0x454954,t,4 if suv else 0)
-		box(v(.653*i,.743,-2.447),v(.483,.183,.042),0x8d1c12,t,4 if suv else 0)
+		for j in [-1,1]:
+			var a=Vector3(i*.884,.92,offset+length*j*.925)
+			var b=Vector3(i*.731,roof-.054,offset+.109+top*j*.883)
+			var pillar=box((a+b)*.5,v(.092,.083,a.distance_to(b)),coat,t,8)
+			pillar.look_at(t.to_global(b))
+		ball(v(i*1.012,1.046,1.08),v(.311,.136,.214),coat,t,8)
+		box(v(i*.858,(roof+.91)*.5,-offset),v(.065,roof-.93,.132),coat,t,8).rotation.z=i*.241
+		box(v(i*.87,.74,-2.216),v(.095,.143,.208),0x6c170d,t,4)
+	for i in [-1,1]:
+		box(v(.952*i,.913,0),v(.038,.024,3.8),0xa7a29a,t)
+		box(v(.992*i,.549,0),v(.012,.036,2.18),0x636164,t,8)
+		box(v(.598*i,.716,2.377),v(.442,.15,.154),CREAM if suv else 0x454954,t,4 if suv else 0)
+		box(v(.598*i,.721,-2.35),v(.433,.141,.182),0x8d1c12,t,4 if suv else 0)
 		if suv:
 			var l=SpotLight3D.new()
 			t.add_child(l)
@@ -216,14 +262,20 @@ func vehicle(p,angle,suv):
 			l.spot_range=18
 			l.spot_angle=24
 			l.light_energy=3.9
+			l.light_volumetric_fog_energy=.8
+			shadows(l)
 		else:
 			var hinge=group(v(1.01,0,i*1.35),t)
 			hinges.append(hinge)
-			box(v(0,.678,-i*.63),v(.091,.68,1.24),0x21232a,hinge)
-			box(v(0,1.242,-i*.63),v(.059,.47,1.24),0x313743,hinge)
-			box(v(.069,.891,-i*1.01),v(.043,.047,.22),0xb2a693,hinge)
+			box(v(-.029,.659,-i*.63),v(.045,.5,1.24),coat,hinge,8)
+			box(v(-.147,1.164,-i*.626),v(.037,.447,1.078),0x151d27,hinge,8).rotation.z=.265
+			box(v(.014,.819,-i*1.01),v(.043,.047,.22),0xb2a693,hinge)
 		for j in [-1,1]:
 			rod(v(.938*i,.37,j*1.55),.742,.236,DARK,t).rotation_degrees.z=90
-			rod(v(1.067*i,.37,j*1.55),.414,.021,0x67636a,t).rotation_degrees.z=90
-	for j in 4:box(v(0,.509+j*.091,2.44),v(.714,.025,.039),0x969da4,t)
+			rod(v(1.067*i,.37,j*1.55),.432,.027,0x575559,t,8).rotation_degrees.z=90
+			for k in 6:
+				var a=k*PI/6.
+				box(v(1.085*i,.37,j*1.55),v(.012,.389,.036),0xaaa79c,t,8).rotation.x=a
+			rod(v(1.094*i,.37,j*1.55),.14,.033,0x423e3d,t,8).rotation.z=PI/2
+	for j in 4:box(v(0,.535+j*.079,2.421),v(.714,.025,.059),0x969da4,t)
 	return t

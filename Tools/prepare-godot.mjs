@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 const dir='Godot/generated/';
 fs.mkdirSync(dir,{recursive:true});
+await import('./surfaces.mjs');
 fs.mkdirSync('Builds/Godot/',{recursive:true});
 for (const lang of ['en','ru']) fs.copyFileSync('Assets/Resources/Story/'+lang+'.json',dir+lang+'.json');
 const sr=22050,{PI,sin,cos,exp,min,max,pow}=Math,tau=2*PI;

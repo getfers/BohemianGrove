@@ -28,11 +28,16 @@ function Invoke-GameCheck([string[]]$Arguments) {
     $lines=& $godot --headless --path Godot @Arguments 2>&1
     $code=$LASTEXITCODE
     $lines | Select-Object -Last 8 | Write-Output
+    if ($Arguments -contains '--script') {
+        foreach ($lang in @('en','ru')) {
+            if (!($lines -match "Completed $lang failures=0")) {throw "Incomplete story test for $lang"}
+        }
+    }
     if ($code -ne 0 -or ($lines -match 'SCRIPT ERROR:|^ERROR:')) { $lines | Write-Output; throw "Godot failed: $Arguments" }
     return
 }
 node Tools/prepare-godot.mjs
-if ($LASTEXITCODE) {throw 'Sound & story preparation failed'}
+if ($LASTEXITCODE) {throw 'Material, sound or story preparation failed'}
 Invoke-GameCheck @('--editor','--import','--quit')
 Invoke-GameCheck @('--script','res://tests/play.gd','--quit-after','600')
 Invoke-GameCheck @('--export-release','Windows Desktop','../Builds/Godot/BohemianGrove.exe')

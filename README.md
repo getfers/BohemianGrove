@@ -1,12 +1,12 @@
 # [Download Game / Скачать игру](https://github.com/getfers/BohemianGrove/releases)
 
-### Windows x64 · v1.0 · English / Русский
+### Windows x64 · v1.1 · English / Русский
 
-**[Download ZIP / Скачать ZIP · 39.7 MB](https://github.com/getfers/BohemianGrove/releases/download/v1.0/BohemianGrove-Windows-x64.zip)**
+**[Download ZIP / Скачать ZIP · 41.7 MB](https://github.com/getfers/BohemianGrove/releases/download/v1.1/BohemianGrove-Windows-x64.zip)**
 
-**[Download EXE / Скачать EXE · 102 MB](https://github.com/getfers/BohemianGrove/releases/download/v1.0/BohemianGrove.exe)**
+**[Download EXE / Скачать EXE · 105 MB](https://github.com/getfers/BohemianGrove/releases/download/v1.1/BohemianGrove.exe)**
 
-[Release notes / О релизе](https://github.com/getfers/BohemianGrove/releases/tag/v1.0) · [SHA-256](https://github.com/getfers/BohemianGrove/releases/download/v1.0/SHA256SUMS.txt)
+[Release notes / О релизе](https://github.com/getfers/BohemianGrove/releases/tag/v1.1) · [SHA-256](https://github.com/getfers/BohemianGrove/releases/download/v1.1/SHA256SUMS.txt)
 
 **Choose one download.** Extract the ZIP and open `BohemianGrove.exe`, or run the standalone EXE. Both contain the same four-act game. No installer, engine, account or internet connection is required to play.
 
@@ -38,6 +38,14 @@ Choose your language in the menu. Use the arrow keys to adjust volume and VHS no
 
 ![The lake / Озеро](Docs/ritual.png)
 
-Windows x64 · OpenGL 3.3 · Keyboard and mouse / Клавиатура и мышь. This is an unsigned independent release / У игры нет цифровой подписи. Fictional story with flashing firelight and VHS distortion / Вымышленная история с мерцанием огня и помехами VHS.
+### Graphics / Графика
+
+Version 1.1 adds rebuilt characters, soft shadows, wet pavement, volumetric light and a subtler VHS effect. The default Forward+ renderer uses Vulkan on supported PCs. For a lighter mode, run `BohemianGrove.exe --rendering-method gl_compatibility` from the game folder. This uses OpenGL 3.3 and omits volumetric fog and screen-space reflections.
+
+В версии 1.1 обновлены модели персонажей, мягкие тени, мокрый асфальт и объёмный свет. Эффект VHS стал мягче. Основной режим Forward+ использует Vulkan на совместимых ПК. Для облегчённого режима запустите в папке игры `BohemianGrove.exe --rendering-method gl_compatibility`. В этом режиме используется OpenGL 3.3 без объёмного тумана и экранных отражений.
+
+![River Road / Ривер-роуд](Docs/river.png)
+
+Windows x64 · Keyboard and mouse / Клавиатура и мышь. This is an unsigned independent release / У игры нет цифровой подписи. Fictional story with flashing firelight and VHS distortion / Вымышленная история с мерцанием огня и помехами VHS.
 
 [Build guide / Сборка](SETUP_GUIDE.md) · [Godot source / Исходники](Godot) · [Dialogue tree / Диалоги](Docs/Diner.md) · [Earlier browser preview / Раннее превью](https://github.com/getfers/BohemianGrove/releases/tag/diner-preview)
