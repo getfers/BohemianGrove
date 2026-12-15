@@ -1,5 +1,4 @@
-name: Check game and release Windows x64
-
+name: Last Refill · Godot Windows x64
 on:
   push:
     branches: [main]
@@ -10,66 +9,56 @@ permissions:
   contents: read
 
 concurrency:
-  group: windows-${{ github.ref }}
+  group: godot-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  validate:
+  check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    outputs:
+      build: ${{ steps.plan.outputs.build }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Validate EN/RU graphs, scene and offline preview
-        run: |
+      - run: |
           node Tools/validate.mjs
           node Tools/preview.mjs
           git diff --exit-code -- Diner.html Docs/Diner.md
           node Tools/dialogue-test.mjs
+          node Tools/prepare-godot.mjs
+      - name: Skip an existing public release
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          build=false
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            build=true
+          elif [[ "$GITHUB_REF_TYPE" == tag ]] && ! gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            build=true
+          fi
+          echo "build=$build" >> "$GITHUB_OUTPUT"
 
   windows:
-    needs: validate
-    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
+    needs: check
+    if: needs.check.outputs.build == 'true'
+    runs-on: windows-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
-          lfs: true
           persist-credentials: false
-      - name: Check GameCI activation settings
-        env:
-          HAS_LICENSE: ${{ secrets.UNITY_LICENSE != '' || secrets.UNITY_SERIAL != '' }}
-          HAS_ACCOUNT: ${{ secrets.UNITY_EMAIL != '' && secrets.UNITY_PASSWORD != '' }}
-        run: |
-          if [[ "$HAS_LICENSE" != true || "$HAS_ACCOUNT" != true ]]; then
-            echo "::error::Set up the Unity repository secrets listed in SETUP_GUIDE.md, then rerun this job."
-            exit 1
-          fi
-      - name: Build Windows player
-        uses: game-ci/unity-builder@0f5bb589bc44895b88a5ce023182e4271420cf54 # v6.0.1
-        env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
-          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
-          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
-          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
-        with:
-          unityVersion: 2022.3.62f1
-          targetPlatform: StandaloneWindows64
-          buildsPath: Builds
-          buildName: BohemianGrove
-          buildMethod: BuildScript.BuildWindows
-          versioning: None
-      - name: Check and zip the complete player
-        run: bash Tools/package-windows.sh
+      - name: Test both languages and export an embedded Windows player
+        shell: pwsh
+        run: ./Tools/build-godot.ps1
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: windows-release
           path: |
-            Builds/BohemianGrove-Windows-x64.zip
-            Builds/BohemianGrove-Windows-x64.zip.sha256
+            Builds/Godot/BohemianGrove.exe
+            Builds/Godot/BohemianGrove-Windows-x64.zip
+            Builds/Godot/SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 7
 
@@ -77,20 +66,18 @@ jobs:
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
     needs: windows
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     permissions:
       contents: write
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: windows-release
-      - name: Verify the archive and publish the version tag
+      - name: Publish new tags without replacing existing assets
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          sha256sum --check BohemianGrove-Windows-x64.zip.sha256
-          gh release create "$GITHUB_REF_NAME" \
-            BohemianGrove-Windows-x64.zip BohemianGrove-Windows-x64.zip.sha256 \
-            --repo "$GITHUB_REPOSITORY" --verify-tag \
-            --title "Last Refill / До закрытия — $GITHUB_REF_NAME" \
-            --notes "Windows x64 · EN / RU. Extract the entire ZIP and run BohemianGrove.exe. Распакуйте весь ZIP в отдельную папку и запустите BohemianGrove.exe."
+          sha256sum --check SHA256SUMS.txt
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$GITHUB_REF_NAME" BohemianGrove.exe BohemianGrove-Windows-x64.zip SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --title "Last Refill / До закрытия — $GITHUB_REF_NAME" \
+            --notes "Windows x64 · EN / RU. Run BohemianGrove.exe directly or unzip the ZIP first. Запустите BohemianGrove.exe напрямую или распакуйте ZIP."

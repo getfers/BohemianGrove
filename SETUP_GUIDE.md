@@ -1,80 +1,42 @@
-# Last Refill — build and release / Сборка и выпуск
+# Last Refill 1.0 · Godot 4.5.1
 
-[Player downloads / Скачать игру](https://github.com/getfers/BohemianGrove/releases) · [Actions](https://github.com/getfers/BohemianGrove/actions/workflows/build.yml) · [Secrets](https://github.com/getfers/BohemianGrove/settings/secrets/actions)
+**[Play the Windows release / Скачать игру для Windows](https://github.com/getfers/BohemianGrove/releases/tag/v1.0)**
 
 ## English
 
-### Open the project
+The distributed player is a single Windows x64 executable with an embedded pack. The ZIP contains the same file. All four acts run locally. The first-person controller, VHS shaders, low-poly scenery, timed cinematics and interactive dialogue are under [Godot](Godot). Local settings persist in the Godot user data folder. Story progress is session-only.
 
-Install Git with Git LFS, [Unity 2022.3.62f1](https://unity.com/releases/editor/whats-new/2022.3.62f1) with Windows Build Support, and activate Unity through Unity Hub. Use the Built-in Render Pipeline and legacy Input Manager. The project already includes the input axes.
+### Rebuild
 
-```sh
-git lfs install
-git clone https://github.com/getfers/BohemianGrove.git
-cd BohemianGrove
-git lfs pull
+With PowerShell 7 and Node.js 22+ on Windows, run from the repository root.
+
+```powershell
+pwsh -File Tools/build-godot.ps1
 ```
 
-Add the cloned project folder to Unity Hub, open `Assets/Scenes/MonteRio.unity` and press Play. The scene creates its camera and scenery at runtime. In the editor, F1 returns to the title, F2 opens the house, F3 the gates, F4 the ritual approach, F5 the chase and F6 the last night. These shortcuts are excluded from player builds.
+The script verifies the official portable editor and export templates by SHA-256 under .checks, prepares the sound and text, imports the project, tests both routes, exports, launches a startup test and packages the release. Allow about 2 GB for downloaded tools. No Unity credentials or Godot login are involved.
 
-### One-click Windows build
-
-- **Player only** — choose **Last Refill → Build Windows x64**. Keep the entire `Builds/StandaloneWindows64` directory together.
-- **Player and installer** — install [Inno Setup 6.3 or later in the 6.x series](https://jrsoftware.org/isdl.php) with Russian language files. Select **Last Refill → Build Windows + Installer**. Alternatively, close the project in Unity and double-click `Build-Installer.cmd`. The output is `Builds/BohemianGrove_Setup.exe`. The installer uses a per-user folder and offers a desktop shortcut. The default local installer version is set by GameVersion in `installer.iss`. Update it before shipping.
-- For custom installation paths set `UNITY_EXE` and `INNO_ISCC` to the full executable paths. Reopen Unity after changing its environment. A batch-mode failure is recorded in `Builds/installer.log`. If compilation fails, do not distribute an older file left in Builds.
-- Test on a clean Windows account. Check both languages, the VHS slider, all four acts, the poster text, restarting, and uninstalling. Read [Audio.md](Docs/Audio.md) to add licensed recordings before a final content release. No external field recordings are bundled.
-
-### GitHub Actions
-
-1. The repository owner should follow [GameCI activation](https://game.ci/docs/github/activation/) and set **repository secrets** under **Settings → Secrets and variables → Actions**. Use `UNITY_EMAIL`, `UNITY_PASSWORD` and the complete contents of the activated license in `UNITY_LICENSE` for Personal. For serial-based Professional activation use `UNITY_SERIAL` in place of the license file. Keep credentials and activation files out of the repository, chat, logs and release attachments.
-2. A push to main runs validation only. Use **Actions → Check game and release Windows x64 → Run workflow** on main for a build test before tagging. The resulting workflow artifact is available to repository readers with GitHub access. It expires after seven days. Manual runs do not publish a release.
-3. After checking the build, push a fresh version tag on the tested commit. The following commands are an example.
+For an existing Godot 4.5.1 installation with Windows export templates, run the following instead. Point `godot` at the console executable on your system.
 
 ```sh
-git push origin main
-git tag -a v1.0 -m "Last Refill v1.0"
-git push origin v1.0
+node Tools/prepare-godot.mjs
+godot --headless --path Godot --editor --import --quit
+godot --headless --path Godot --script res://tests/play.gd --quit-after 600
+godot --headless --path Godot --export-release "Windows Desktop" ../Builds/Godot/BohemianGrove.exe
 ```
 
-[Unity Builder](https://game.ci/docs/github/builder/) calls `BuildScript.BuildWindows`. The workflow verifies the player, runtime, DLL and data folder, archives the full player, then publishes the ZIP and SHA-256 checksum using [GitHub CLI](https://cli.github.com/manual/gh_release_create). Only the release job can write repository contents. Use a new tag for a new build. After a credentials error, fix the secrets and rerun the failed jobs for the existing tag.
+The data preparation step copies the shared English and Russian JSON files from Assets/Resources/Story and generates 25 deterministic mono sound clips. Generated assets are deliberately excluded from Git. Run preparation before opening the Godot editor and after every story edit. Use `node Tools/validate.mjs`, `node Tools/preview.mjs` and `node Tools/dialogue-test.mjs` for the shared story and optional web preview.
 
-4. To add the optional locally tested installer to the same release, use **Releases → Edit → Attach binaries** or run the following command from a signed-in GitHub CLI. Replace v1.0 with the published tag. The installer is built locally, independently of the automatic ZIP.
+### Releases
 
-```sh
-gh release upload v1.0 Builds/BohemianGrove_Setup.exe --repo getfers/BohemianGrove
-```
-
-### Data checks
-
-Run these commands from the project root using Node.js 22+ with no npm packages.
-
-```sh
-node Tools/validate.mjs
-node Tools/preview.mjs
-node Tools/dialogue-test.mjs
-```
-
-The preview generator updates Diner.html and Docs/Diner.md. Commit both after editing the story. The test simulates all 32 routes in each language. An optional Windows Roslyn check using PowerShell 7 accepts `pwsh -File Tools/Compile.ps1 -Assemblies "path/to/UnityEngine/assemblies"`. It uses runtime reference DLLs only. Run Unity to test shaders, editor scripts, builds and gameplay.
+[GitHub Actions](https://github.com/getfers/BohemianGrove/actions/workflows/build.yml) validates main. A manual run builds an artifact. Pushing a new v-prefixed tag publishes EXE, ZIP and SHA256SUMS.txt unless a release already exists. The automatic job uses the built-in GitHub token. The Unity prototype remains in Assets for reference. Its [old workflow](.github/workflows/unity.yml) is manual only.
 
 ## Русский
 
-### Открытие проекта
+Версия 1.0 собрана на Godot 4.5.1. Все ресурсы упакованы внутрь одного EXE. Для игры достаточно скачать его или распаковать ZIP. Настройки сохраняются на компьютере, а прогресс сюжета действует до выхода в меню.
 
-Установите Git с Git LFS и Unity 2022.3.62f1 с поддержкой сборки Windows. Активируйте редактор через Unity Hub. Выполните команды клонирования из начала инструкции. В Unity Hub добавьте папку с Assets, Packages и ProjectSettings. Откройте `Assets/Scenes/MonteRio.unity` и нажмите **Play**. Камера и окружение появятся во время запуска. Используется Built-in Render Pipeline и стандартный Input Manager. [Архитектура и быстрые переходы F1–F6](Docs/Architecture.md) помогут проверить отдельные акты.
+Для повторной сборки на Windows из корня репозитория запустите `pwsh -File Tools/build-godot.ps1`. Нужны PowerShell 7, Node.js 22 или новее и около 2 ГБ для временных файлов. Скрипт автоматически скачает редактор и шаблоны, проверит контрольные суммы, подготовит обе локализации и 25 синтезированных звуков, проверит прохождение, соберёт игру и создаст архив. Результат появится в `Builds/Godot`.
 
-### Сборка в один клик
+Если Godot уже установлен, используйте команды из английского раздела. Перед открытием проекта выполните `node Tools/prepare-godot.mjs`. Основной код лежит в Godot, а общие JSON — в Assets/Resources/Story. Исходный прототип Unity сохранён отдельно от сборки Godot.
 
-- **Только игра** — пункт **Last Refill → Build Windows x64** создаёт `Builds/StandaloneWindows64/BohemianGrove.exe` с необходимыми библиотеками и данными.
-- **Игра и установщик** — установите Inno Setup версии 6.3 или новее в пределах ветки 6.x с русским языковым файлом. Выберите **Last Refill → Build Windows + Installer**. Можно также закрыть проект в Unity и дважды нажать на `Build-Installer.cmd`. Готовый файл появится в `Builds/BohemianGrove_Setup.exe`. Перед выпуском обновите GameVersion в `installer.iss`.
-- Для нестандартных путей задайте переменные окружения `UNITY_EXE` и `INNO_ISCC` с полными путями до Unity.exe и ISCC.exe. При ошибке смотрите `Builds/installer.log`. Проверьте запуск, оба языка, концовку и удаление игры на чистой учётной записи Windows.
-
-### Автопубликация
-
-1. Владелец репозитория добавляет в [секреты GitHub Actions](https://github.com/getfers/BohemianGrove/settings/secrets/actions) переменные `UNITY_EMAIL`, `UNITY_PASSWORD` и `UNITY_LICENSE` для Personal. Последняя содержит полный текст активированной лицензии. Для Professional с серийным номером используйте `UNITY_SERIAL` вместо файла лицензии. Не публикуйте эти значения в файлах проекта, переписке и релизах.
-2. Обновление main запускает проверку двух графов диалогов, сцены и превью. Для пробной сборки без релиза используйте **Actions → Check game and release Windows x64 → Run workflow**. Артефакты публичного проекта доступны пользователям GitHub с правом чтения.
-3. После проверки создайте и отправьте новый тег с префиксом v, например `v1.0`. Команды приведены выше. GitHub Actions соберёт Windows x64 через GameCI, проверит комплектность, упакует всю папку и выложит ZIP вместе с SHA-256 в Releases. При ошибке активации исправьте настройки и повторно запустите упавшие задания.
-4. Локальный установщик можно дополнительно приложить к этому релизу через **Edit → Attach binaries** или команду `gh release upload` из английского раздела. Тег `diner-preview` содержит только автономное превью первой главы. Для него сборка Unity не запускается.
-
-### Содержимое
-
-[Английские реплики](Assets/Resources/Story/en.json) и [русские реплики](Assets/Resources/Story/ru.json) охватывают четыре акта, включая титры и объявления о пропаже. [Tape.shader](Assets/Resources/Tape.shader) отвечает за помехи, [Surface.shader](Assets/Resources/Surface.shader) — за материалы и воду. После правок текста выполните три команды Node.js выше и сохраните обновлённые Diner.html и Docs/Diner.md в Git. Полевые звуки подключаются отдельно по [карте звуков](Docs/Audio.md).
+Ветка main проходит автоматические проверки. Ручной запуск Actions создаёт артефакт без публикации. Новый тег с префиксом v запускает выпуск игры. Уже опубликованные версии остаются без изменений.

@@ -1,0 +1,71 @@
+name: Legacy Unity project (manual only)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: unity-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate EN/RU graphs, scene and offline preview
+        run: |
+          node Tools/validate.mjs
+          node Tools/preview.mjs
+          git diff --exit-code -- Diner.html Docs/Diner.md
+          node Tools/dialogue-test.mjs
+
+  windows:
+    needs: validate
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          lfs: true
+          persist-credentials: false
+      - name: Check GameCI activation settings
+        env:
+          HAS_LICENSE: ${{ secrets.UNITY_LICENSE != '' || secrets.UNITY_SERIAL != '' }}
+          HAS_ACCOUNT: ${{ secrets.UNITY_EMAIL != '' && secrets.UNITY_PASSWORD != '' }}
+        run: |
+          if [[ "$HAS_LICENSE" != true || "$HAS_ACCOUNT" != true ]]; then
+            echo "::error::Set up the Unity repository secrets listed in SETUP_GUIDE.md, then rerun this job."
+            exit 1
+          fi
+      - name: Build Windows player
+        uses: game-ci/unity-builder@0f5bb589bc44895b88a5ce023182e4271420cf54 # v6.0.1
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2022.3.62f1
+          targetPlatform: StandaloneWindows64
+          buildsPath: Builds
+          buildName: BohemianGrove
+          buildMethod: BuildScript.BuildWindows
+          versioning: None
+      - name: Check and zip the complete player
+        run: bash Tools/package-windows.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows-release
+          path: |
+            Builds/BohemianGrove-Windows-x64.zip
+            Builds/BohemianGrove-Windows-x64.zip.sha256
+          if-no-files-found: error
+          retention-days: 7

@@ -27,6 +27,10 @@
 
 # Local tooling, installers and exports
 /.checks/
+/Godot/.godot/
+/Godot/generated/
+/Godot/export_credentials.cfg
+/Godot/*.tmp
 /.vs/
 /.vscode/
 /.idea/

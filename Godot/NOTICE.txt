@@ -1,0 +1,5 @@
+Bohemian Grove - Last Refill
+Game engine: Godot Engine 4.5.1. https://godotengine.org/license/
+Open the Credits screen in the game to read the engine and third-party notices.
+Game fiction, procedural sound and geometry by the Last Refill project.
+No voice acting or recordings of real ceremonies are used.
