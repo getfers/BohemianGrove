@@ -68,3 +68,15 @@ desktop.ini
 *.key
 *.lic
 *.token
+
+/BohemianGrove_Unity/Library/
+/BohemianGrove_Unity/Logs/
+/BohemianGrove_Unity/Temp/
+/BohemianGrove_Unity/UserSettings/
+/BohemianGrove_Unity/obj/
+/BohemianGrove_Unity/Builds/
+/BohemianGrove_Unity/.vs/
+/BohemianGrove_Unity/.vscode/
+/BohemianGrove_Unity/MemoryCaptures/
+/BohemianGrove_Unity/Recordings/
+/BohemianGrove_Unity/ProjectSettings/PackageManager.policy

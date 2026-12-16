@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/00_MainMenu.unity
+    guid: e5e645f01b1eea14f8615c160c84a9d6
+  - enabled: 1
+    path: Assets/Scenes/01_Diner.unity
+    guid: eaee696a911c03343a877fbf8e127354
+  - enabled: 1
+    path: Assets/Scenes/02_HouseAndPerimeter.unity
+    guid: a9d10a497f944fc40be42b698f502a16
+  - enabled: 1
+    path: Assets/Scenes/03_OwlRitual.unity
+    guid: 9cbdaebdc383a13408e13a54b4042146
+  - enabled: 1
+    path: Assets/Scenes/04_NextNightEnding.unity
+    guid: 8cffa68f1de091949973460fd02ffcff
+  m_configObjects: {}

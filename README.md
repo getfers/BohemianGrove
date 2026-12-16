@@ -1,30 +1,26 @@
 # [Download Game / Скачать игру](https://github.com/getfers/BohemianGrove/releases)
 
-### Windows x64 · v2.0 · English / Русский
+## [Download Game / Скачать игру · Unity · Windows x64 · 62.8 MB](https://github.com/getfers/BohemianGrove/releases/download/v2.0/BohemianGrove_Win64.zip)
 
-**[Download ZIP / Скачать ZIP · 69.4 MB](https://github.com/getfers/BohemianGrove/releases/download/v2.0/BohemianGrove-Windows-x64.zip)**
+**Extract the entire ZIP** and run `BohemianGrove.exe` from the extracted folder. Keep the data folders and DLLs beside it. No Unity installation or account required.
 
-**[Download EXE / Скачать EXE · 134.4 MB](https://github.com/getfers/BohemianGrove/releases/download/v2.0/BohemianGrove.exe)**
+**Распакуйте архив целиком** и запустите `BohemianGrove.exe` из распакованной папки. Оставьте папки с данными и DLL рядом с EXE. Устанавливать Unity или входить в аккаунт не нужно.
 
-[Release notes / О релизе](https://github.com/getfers/BohemianGrove/releases/tag/v2.0) · [SHA-256](https://github.com/getfers/BohemianGrove/releases/download/v2.0/SHA256SUMS.txt)
-
-**Choose one download.** Extract the ZIP and open `BohemianGrove.exe`, or run the standalone EXE. Both contain the same four-act game. No installer, engine, account or internet connection is required to play.
-
-**Выберите один файл.** Распакуйте ZIP и откройте `BohemianGrove.exe` или запустите отдельно скачанный EXE. В обоих вариантах одна и та же игра из четырёх актов. Установка, редактор, аккаунт и интернет для игры не нужны.
+[SHA-256 · Unity](https://github.com/getfers/BohemianGrove/releases/download/v2.0/BohemianGrove_Win64.zip.sha256) · [Unity project / Проект Unity](https://github.com/getfers/BohemianGrove/tree/main/BohemianGrove_Unity)
 
 ## Last Refill / До закрытия
 
-![Main menu / Главное меню](Docs/title.png)
+![Unity main menu / Главное меню Unity](Docs/unity-title.png)
 
-**About 23–25 minutes** • English and Russian subtitles, narrated introduction and radio bulletins. Conversations are subtitled. Allow extra time for exploring or retrying the chase.
+A late breakfast in Monte Rio. A deleted Reddit post. Two friends agree to leave together if either one says “ocean.” Explore Marcus’s house, follow the lights among the redwoods and find out what floats across the lake at night.
 
-**Около 23–25 минут** • Текст, озвученное вступление и радиопередачи доступны на русском и английском языках. Разговоры идут с субтитрами. Исследование и повторные попытки побега могут занять больше времени.
+Поздний завтрак в Монте-Рио. Удалённый пост на Реддите. Два друга договариваются уйти вместе, если хоть один из них скажет «океан». Осмотрите дом Маркуса, пройдите по огням среди секвой и узнайте, что плывёт по озеру ночью.
 
-A late breakfast in Monte Rio. A deleted Reddit post. Two friends agree to leave together if either one says “ocean.” Explore the house, follow the lights among the redwoods and find out what floats across the lake at night.
+**Unity edition · v2.0** — Four acts, about 22–25 minutes. English and Russian text with environmental sounds and no spoken dialogue. Your choices change conversations. Returning to the menu resets the story.
 
-Поздний завтрак в Монте-Рио. Удалённый пост на Реддите. Два друга договариваются уйти вместе, если хоть один из них скажет «океан». Осмотрите дом, пройдите по огням среди секвой и узнайте, что плывёт по озеру ночью.
+**Версия Unity · v2.0** — Четыре акта, около 22–25 минут. Русский и английский текст, звуки окружения и диалоги без озвучки. Выбор ответов меняет разговоры. Возврат в меню сбрасывает сюжет.
 
-![Diner conversation / Разговор в закусочной](Docs/diner.png)
+![Unity diner / Закусочная в Unity](Docs/unity-diner.png)
 
 ## Controls / Управление
 
@@ -32,32 +28,26 @@ A late breakfast in Monte Rio. A deleted Reddit post. Two friends agree to leave
 |---|---|---|
 | WASD + mouse | Move and look | Ходьба и обзор |
 | E | Interact, eat, drink | Действие, еда и кофе |
-| Space / Enter / LMB | Reveal the line or confirm a reply | Показать реплику целиком или подтвердить ответ |
+| Space / Enter / LMB | Reveal a line or confirm a reply | Показать реплику или подтвердить ответ |
 | 1 / 2 | Choose a reply | Выбрать ответ |
-| Ctrl / Shift | Hold to crouch / run during the chase | Удерживать для приседания / бега в погоне |
+| Ctrl / Shift | Crouch / run during the chase | Присесть / бежать в погоне |
 | F / R | Flashlight / put on robe | Фонарь / надеть мантию |
-| Esc / F11 | Pause / fullscreen | Пауза / полный экран |
+| Esc | Pause and settings | Пауза и настройки |
 
-Switch languages with **EN / RU** or Tab on the title screen. Dialogue advances automatically until a reply or action is needed. Look down at the plate or mug at breakfast. At the house, inspect the desk, play the tape, find the robes and test the flashlight with F. Returning to the title resets the story, including chase checkpoints.
+Choose **EN / RU** at the title. Lines advance automatically until a reply or action is needed. Look at the plate or mug when prompted and press E. In Settings, choose fullscreen, borderless or windowed, select resolution, FPS cap and V-Sync, then choose Apply. V-Sync takes priority over the frame cap. FOV, sensitivity, VHS and volume have sliders.
 
-На главном экране выберите **EN / RU** или нажмите Tab. Диалог идёт автоматически до выбора ответа или действия. За завтраком посмотрите вниз на тарелку или кружку. В доме осмотрите стол, включите запись, найдите мантии и проверьте фонарик клавишей F. Выход в меню сбрасывает сюжет и контрольные точки погони.
+Выберите **EN / RU** в главном меню. Диалог идёт автоматически до выбора ответа или действия. По подсказке посмотрите на тарелку или кружку и нажмите E. В настройках выберите режим экрана, разрешение, лимит FPS и V-Sync, затем нажмите «Применить». При V-Sync частоту кадров задаёт монитор. Ползунками можно настроить угол обзора, чувствительность, VHS и громкость.
 
-**Settings** in the main menu and Esc pause menu control master volume, ambience, effects, mouse sensitivity, field of view, VHS intensity, fullscreen and graphics quality. Changes are saved locally.
+![The lake / Озеро](Docs/unity-ritual.png)
 
-В **Настройках** из главного меню и паузы доступны общая громкость, звуки окружения и эффектов, чувствительность мыши, угол обзора, сила VHS, режим экрана и качество графики. Настройки сохраняются на компьютере.
+Windows x64 · Unsigned build · Fictional horror with flashing lights / Сборка без цифровой подписи · Вымышленная история с мигающим светом.
 
-![The lake / Озеро](Docs/ritual.png)
+[Release / Релиз](https://github.com/getfers/BohemianGrove/releases/tag/v2.0) · [Unity build guide and credits / Сборка и источники](BohemianGrove_Unity/README.md) · [Dialogue / Диалоги](Docs/Diner.md)
 
-### Graphics / Графика
+### Earlier Godot edition / Предыдущая версия на Godot
 
-![A figure at the lake / Фигура у озера](Docs/veil.png)
+The original v2.0 tag points to the Godot source. Unity was added later on main. The separate EXE below is the original Godot game with narration. For Unity, use the ZIP at the top.
 
-Version 2.0 uses rigged characters, black veils, branching firs and scanned materials. Wet reflections and firelit fog are most visible in Forward+. The default Forward+ renderer uses Vulkan on supported PCs. For a lighter mode, run `BohemianGrove.exe --rendering-method gl_compatibility` from the game folder. This uses OpenGL 3.3 and omits volumetric fog and screen-space reflections.
+Исходный тег v2.0 указывает на проект Godot. Версия Unity добавлена позже в main. Отдельный EXE ниже относится к предыдущей игре на Godot с озвучкой. Для Unity скачайте ZIP вверху страницы.
 
-В версии 2.0 используются персонажи со скелетной анимацией, чёрные вуали, ветвистые пихты и фототекстуры. Блики на мокром асфальте и подсвеченный костром туман лучше видны в Forward+. Основной режим Forward+ использует Vulkan на совместимых ПК. Для облегчённого режима запустите в папке игры `BohemianGrove.exe --rendering-method gl_compatibility`. В этом режиме используется OpenGL 3.3 без объёмного тумана и экранных отражений.
-
-![River Road / Ривер-роуд](Docs/river.png)
-
-Windows x64 · Keyboard and mouse / Клавиатура и мышь. This is an unsigned independent release / У игры нет цифровой подписи. Fictional story with flashing firelight and VHS distortion / Вымышленная история с мерцанием огня и помехами VHS.
-
-[Model and texture credits / Источники моделей и текстур](Godot/NOTICE.txt) · [Build guide / Сборка](SETUP_GUIDE.md) · [Godot source / Исходники](Godot) · [Dialogue tree / Диалоги](Docs/Diner.md) · [Earlier browser preview / Раннее превью](https://github.com/getfers/BohemianGrove/releases/tag/diner-preview)
+[Godot ZIP](https://github.com/getfers/BohemianGrove/releases/download/v2.0/BohemianGrove-Windows-x64.zip) · [Godot EXE](https://github.com/getfers/BohemianGrove/releases/download/v2.0/BohemianGrove.exe) · [Godot SHA-256](https://github.com/getfers/BohemianGrove/releases/download/v2.0/SHA256SUMS.txt) · [Godot source](Godot)
