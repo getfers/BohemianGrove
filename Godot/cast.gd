@@ -102,6 +102,10 @@ func make(stage,p,angle,style,parent):
 					shoes.albedo_color=Color("dfdcd2")
 					shoes.roughness=.91
 					mesh.set_surface_override_material(i,shoes)
+				elif style=="suit" and i<2:
+					var jacket=cloth().duplicate()
+					jacket.set_shader_parameter("tailored",true)
+					mesh.set_surface_override_material(i,jacket)
 				else:mesh.set_surface_override_material(i,cloth(i==2 or mat.resource_name.begins_with("Veil")))
 			else:
 				var skin=mat.duplicate()
@@ -109,7 +113,7 @@ func make(stage,p,angle,style,parent):
 				skin.metallic_specular=.13
 				skin.texture_filter=BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS
 				mesh.set_surface_override_material(i,skin)
-	if covered:
+	if robe:
 		costume(stage,t,"cowl",Vector3(0,1.421,-.024),Vector3(.296,.364,.38))
 		# A second piece of imported drapery covers the full opening, including the lining.
 		var veil=costume(stage,t,"mantle",Vector3(0,1.689,.122),Vector3(.229,.178,.098))
@@ -118,7 +122,8 @@ func make(stage,p,angle,style,parent):
 		costume(stage,t,"vestment",Vector3(0,-.394,.006),Vector3(.753,1.432,.811))
 		costume(stage,t,"mantle",Vector3(0,1.442,-.087),Vector3(.62,1.18,.59))
 	elif covered:
-		costume(stage,t,"vestment",Vector3(0,.134,.003),Vector3(.728,1.024,.662))
+		var mask=costume(stage,t,"mantle",Vector3(0,1.636,.094),Vector3(.16,.131,.086))
+		mask.find_children("*","MeshInstance3D")[0].material_override=cloth(true)
 		person.scale.x=1.173
 	t.rotation_degrees.y=angle
 	return t

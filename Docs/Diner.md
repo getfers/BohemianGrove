@@ -9,7 +9,11 @@
 | p2 | Маркус | Okay. I have to change something real quick. | Так. Мне надо кое-что срочно поменять. | p3 |
 | p3 | Лео | You said you were gonna put that thing away when the food came. | Ты обещал убрать телефон, когда принесут еду. | p4 |
 | p4 | Маркус | I did. The food came and I put it away. Then I got a notification. | Я убрал. Принесли еду, я убрал телефон. А потом пришло уведомление. | **E · Посмотреть вниз на панкейки и откусить** → p5 |
-| p5 | Лео  /  Июль | The syrup had soaked all the way through. Marcus hadn't touched his. | Мои панкейки уже насквозь пропитались сиропом. Маркус к своим даже не притронулся. | p6 |
+| p5 | Лео  /  Июль | The syrup had soaked all the way through. Marcus hadn't touched his. | Мои панкейки уже насквозь пропитались сиропом. Маркус к своим даже не притронулся. | p5b0 |
+| p5b0 | Лео | Can you pass the maple syrup? | Передай кленовый сироп, а? | p5b1 |
+| p5b1 | Маркус | You want some pancake with that? | А блинчик к сиропу будешь? | p5b2 |
+| p5b2 | Лео | Dude. It's a little bottle. | Да тут бутылочка крошечная. | p5b3 |
+| p5b3 | Маркус | It's the second little bottle. She's gonna make us buy the next one. | Уже вторая крошечная бутылочка. За третью она с нас денег возьмёт. | p6 |
 | p6 | Маркус | Remember my Reddit post? The one about the Denver airport? | Помнишь мой пост на Реддите про аэропорт Денвера? | Выбор |
 | ↳ 1 | Лео | The giant blue horse with the red eyes? | Про огромного синего коня с красными глазами? | horse |
 | ↳ 2 | Лео | The secret train under baggage claim? | Про секретный поезд под выдачей багажа? | train |
@@ -73,7 +77,14 @@
 | p46 | Маркус | Remember that summer we tried to walk to the ocean? | Помнишь, как мы летом пытались дойти пешком до океана? | p47 |
 | p47 | Лео | We made it to the gas station. You bought a hot dog and threw up. | Дошли до заправки. Ты купил хот-дог, и тебя вывернуло. | p48 |
 | p48 | Маркус | Yeah. And we still talk about it. Next summer you'll be gone. I just want one more of those. | Ага. А до сих пор вспоминаем. Следующим летом ты уже уедешь. Хочется ещё хоть раз так. | p49 |
-| p49 | Лео  /  Июль | He'd known about the move for a month. That was the first time he'd mentioned it. | Он уже месяц знал про переезд. А заговорил об этом впервые. | **E · Посмотреть вниз на панкейки и откусить** → p50 |
+| p49 | Лео  /  Июль | He'd known about the move for a month. That was the first time he'd mentioned it. | Он уже месяц знал про переезд. А заговорил об этом впервые. | **E · Посмотреть вниз на панкейки и откусить** → p49b0 |
+| p49b0 | Лео | You can still come over. It's like an hour on the bus. | Ты же сможешь ко мне приезжать. На автобусе всего час. | p49b1 |
+| p49b1 | Маркус | Yeah, I checked. Last one back leaves at four ten. | Ага, я смотрел. Последний обратно в четыре десять. | p49b2 |
+| p49b2 | Лео | You checked? | Ты смотрел расписание? | p49b3 |
+| p49b3 | Маркус | Shut up. Pass me the butter. | Да ну тебя. Дай масло. | p49b4 |
+| p49b4 | Лео  /  Июль | I slid the little paper cup across the table. He peeled the foil off in one piece. | Я подвинул к нему бумажную чашечку. Он аккуратно снял с неё фольгу. | p49b5 |
+| p49b5 | Маркус | What am I supposed to do when I can't sleep? Flash the new neighbors? | И что мне делать, когда не спится? Моргать фонариком новым соседям? | p49b6 |
+| p49b6 | Лео | Start with three blinks. Saves you having to talk to them. | Сразу мигни три раза. Даже разговаривать с ними не придётся. | p50 |
 | p50 | Лео | You're paying for breakfast. | Завтрак за твой счёт. | p51 |
 | p51 | Маркус | Does that mean yes? | Это значит «да»? | Выбор |
 | ↳ 1 | Лео | Yes. But if either of us says “ocean,” we're out. | Да. Но если кто-то скажет «океан», сразу уходим. | promise |

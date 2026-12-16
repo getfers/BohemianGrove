@@ -1,18 +1,24 @@
 # [Download Game / Скачать игру](https://github.com/getfers/BohemianGrove/releases)
 
-### Windows x64 · v1.2 · English / Русский
+### Windows x64 · v2.0 · English / Русский
 
-**[Download ZIP / Скачать ZIP · 60.1 MB](https://github.com/getfers/BohemianGrove/releases/download/v1.2/BohemianGrove-Windows-x64.zip)**
+**[Download ZIP / Скачать ZIP · 69.4 MB](https://github.com/getfers/BohemianGrove/releases/download/v2.0/BohemianGrove-Windows-x64.zip)**
 
-**[Download EXE / Скачать EXE · 122.8 MB](https://github.com/getfers/BohemianGrove/releases/download/v1.2/BohemianGrove.exe)**
+**[Download EXE / Скачать EXE · 134.4 MB](https://github.com/getfers/BohemianGrove/releases/download/v2.0/BohemianGrove.exe)**
 
-[Release notes / О релизе](https://github.com/getfers/BohemianGrove/releases/tag/v1.2) · [SHA-256](https://github.com/getfers/BohemianGrove/releases/download/v1.2/SHA256SUMS.txt)
+[Release notes / О релизе](https://github.com/getfers/BohemianGrove/releases/tag/v2.0) · [SHA-256](https://github.com/getfers/BohemianGrove/releases/download/v2.0/SHA256SUMS.txt)
 
 **Choose one download.** Extract the ZIP and open `BohemianGrove.exe`, or run the standalone EXE. Both contain the same four-act game. No installer, engine, account or internet connection is required to play.
 
 **Выберите один файл.** Распакуйте ZIP и откройте `BohemianGrove.exe` или запустите отдельно скачанный EXE. В обоих вариантах одна и та же игра из четырёх актов. Установка, редактор, аккаунт и интернет для игры не нужны.
 
 ## Last Refill / До закрытия
+
+![Main menu / Главное меню](Docs/title.png)
+
+**About 23–25 minutes** • English and Russian subtitles, narrated introduction and radio bulletins. Conversations are subtitled. Allow extra time for exploring or retrying the chase.
+
+**Около 23–25 минут** • Текст, озвученное вступление и радиопередачи доступны на русском и английском языках. Разговоры идут с субтитрами. Исследование и повторные попытки побега могут занять больше времени.
 
 A late breakfast in Monte Rio. A deleted Reddit post. Two friends agree to leave together if either one says “ocean.” Explore the house, follow the lights among the redwoods and find out what floats across the lake at night.
 
@@ -26,15 +32,19 @@ A late breakfast in Monte Rio. A deleted Reddit post. Two friends agree to leave
 |---|---|---|
 | WASD + mouse | Move and look | Ходьба и обзор |
 | E | Interact, eat, drink | Действие, еда и кофе |
-| Space / Enter / LMB | Reveal or advance dialogue | Показать или продолжить реплику |
+| Space / Enter / LMB | Reveal the line or confirm a reply | Показать реплику целиком или подтвердить ответ |
 | 1 / 2 | Choose a reply | Выбрать ответ |
 | Ctrl / Shift | Hold to crouch / run during the chase | Удерживать для приседания / бега в погоне |
 | F / R | Flashlight / put on robe | Фонарь / надеть мантию |
 | Esc / F11 | Pause / fullscreen | Пауза / полный экран |
 
-Choose your language in the menu. Use the arrow keys to adjust volume and VHS noise. At breakfast, look down at the plate or mug when the conversation pauses. Returning to the title resets the story. Chase checkpoints last for the current session.
+Switch languages with **EN / RU** or Tab on the title screen. Dialogue advances automatically until a reply or action is needed. Look down at the plate or mug at breakfast. At the house, inspect the desk, play the tape, find the robes and test the flashlight with F. Returning to the title resets the story, including chase checkpoints.
 
-Язык переключается в меню. Стрелками настройте громкость и помехи VHS. Когда разговор за завтраком остановится, посмотрите вниз на тарелку или кружку. Выход в меню сбрасывает сюжет. Контрольные точки погони действуют до конца сеанса.
+На главном экране выберите **EN / RU** или нажмите Tab. Диалог идёт автоматически до выбора ответа или действия. За завтраком посмотрите вниз на тарелку или кружку. В доме осмотрите стол, включите запись, найдите мантии и проверьте фонарик клавишей F. Выход в меню сбрасывает сюжет и контрольные точки погони.
+
+**Settings** in the main menu and Esc pause menu control master volume, ambience, effects, mouse sensitivity, field of view, VHS intensity, fullscreen and graphics quality. Changes are saved locally.
+
+В **Настройках** из главного меню и паузы доступны общая громкость, звуки окружения и эффектов, чувствительность мыши, угол обзора, сила VHS, режим экрана и качество графики. Настройки сохраняются на компьютере.
 
 ![The lake / Озеро](Docs/ritual.png)
 
@@ -42,9 +52,9 @@ Choose your language in the menu. Use the arrow keys to adjust volume and VHS no
 
 ![A figure at the lake / Фигура у озера](Docs/veil.png)
 
-Version 1.2 uses rigged characters, black veils, branching firs and scanned materials. Wet reflections and firelit fog are most visible in Forward+. The default Forward+ renderer uses Vulkan on supported PCs. For a lighter mode, run `BohemianGrove.exe --rendering-method gl_compatibility` from the game folder. This uses OpenGL 3.3 and omits volumetric fog and screen-space reflections.
+Version 2.0 uses rigged characters, black veils, branching firs and scanned materials. Wet reflections and firelit fog are most visible in Forward+. The default Forward+ renderer uses Vulkan on supported PCs. For a lighter mode, run `BohemianGrove.exe --rendering-method gl_compatibility` from the game folder. This uses OpenGL 3.3 and omits volumetric fog and screen-space reflections.
 
-В версии 1.2 появились персонажи со скелетной анимацией, чёрные вуали, ветвистые пихты и фототекстуры. Блики на мокром асфальте и подсвеченный костром туман лучше видны в Forward+. Основной режим Forward+ использует Vulkan на совместимых ПК. Для облегчённого режима запустите в папке игры `BohemianGrove.exe --rendering-method gl_compatibility`. В этом режиме используется OpenGL 3.3 без объёмного тумана и экранных отражений.
+В версии 2.0 используются персонажи со скелетной анимацией, чёрные вуали, ветвистые пихты и фототекстуры. Блики на мокром асфальте и подсвеченный костром туман лучше видны в Forward+. Основной режим Forward+ использует Vulkan на совместимых ПК. Для облегчённого режима запустите в папке игры `BohemianGrove.exe --rendering-method gl_compatibility`. В этом режиме используется OpenGL 3.3 без объёмного тумана и экранных отражений.
 
 ![River Road / Ривер-роуд](Docs/river.png)
 

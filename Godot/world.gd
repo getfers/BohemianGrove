@@ -70,6 +70,31 @@ func trees(start,mode=0):
 			rock.rotation.y=z
 			rock.scale=Vector3.ONE*(.53+.31*sin(z*4))
 
+func title_view():
+	sky(0x15233c,0x617da8,.024,.33)
+	moon.rotation_degrees=Vector3(-26,152,0)
+	moon.light_energy=.51
+	box(v(0,-.12,19),v(81,.24,75),0x726456,null,15)
+	for z in [0,28,56]:trees(z,3)
+	var trunks=[]
+	for p in [v(-4,0,4),v(5.5,0,5),v(-2,0,9),v(4.5,0,12),v(-8,0,15)]:
+		trunks.append(Transform3D(Basis(Vector3.UP,p.z).scaled(Vector3(4.,2.,4.)),p))
+	batch("fir",trunks)
+	var center=v(1,.03,22)
+	flame(center,2.1)
+	lake_fire=lamp(center+Vector3.UP*2,FIRE,16,13)
+	lake_fire.light_volumetric_fog_energy=4.2
+	var smoke=MeshInstance3D.new()
+	smoke.mesh=QuadMesh.new()
+	smoke.mesh.size=Vector2(12,17)
+	smoke.position=center+Vector3.UP*9
+	smoke.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var haze=ShaderMaterial.new()
+	haze.shader=preload("res://plume.gdshader")
+	haze.set_shader_parameter("field",texture_for(2))
+	smoke.material_override=haze
+	add_child(smoke)
+
 func bush(p):
 	bushes.append(p)
 	var ferns=[]
@@ -279,7 +304,9 @@ func shrine():
 	for j in range(-3,4):box(v(.24*j,.082,0),v(.237,.17,3.57),WOOD,raft)
 	box(v(0,.43,0),v(1.114,.593,2.32),0x8c5634,raft)
 	box(v(0,.762,0),v(1.228,.12,2.461),0xca9353,raft)
-	offering=flame(v(0,.83,0),.97,raft)
+	var effigy=human(v(0,.84,0),16,"hood",raft)
+	effigy.scale=Vector3.ONE*.89
+	offering=flame(v(0,.83,0),1.42,raft)
 	lamp(v(0,1,0),FIRE,12,6,offering)
 	lamp(v(-2.87,2.34,z+4.41),0xff8e45,7,2.17)
 	shadows(lamp(v(1.92,1.46,z+2.64),0xff8a37,4.9,3.47))

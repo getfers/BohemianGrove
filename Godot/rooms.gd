@@ -144,15 +144,29 @@ func house(late):
 	cone(v(-5.09,4.34,.77),.55,.307,.52,1,0xffdd97,null,4)
 	lamp(v(-4.55,4.36,.35),0xffbe6e,3.7,1.07)
 	friend=human(v(2.06,3,-1.59),-50)
+	var receiver=item("receiver",asset("receiver",v(-4.24,3.988,.44)),Vector3.UP*.1)
+	receiver.scale=Vector3.ONE*2.35
+	receiver.rotation_degrees=Vector3(-90,-12,0)
 	if not late:
 		for j in 3:
 			var page=item(["map","letter","print"][j],group(v(-3.24+.733*j,3.882,.46)))
 			box(Vector3.ZERO,v(.612,.032,.697),CREAM,page)
-			for n in 6:
-				box(v(.02*sin(n),.019,-.223+n*.085),v(.469 if j==2 else .28+.04*n,.005,.083 if j==2 else .022),RED if j==0 else DARK,page).rotation.y=.38*sin(n) if j==0 else 0.
+			if j==2:
+				var picture=Sprite3D.new()
+				page.add_child(picture)
+				picture.texture=preload("res://library/shore.png")
+				picture.rotation_degrees.x=-90
+				picture.pixel_size=.00055
+				picture.position=v(0,.025,0)
+				picture.modulate=Color("aba49a")
+			for n in (0 if j==2 else 9):
+				box(v(.097*sin(n*.83) if j==0 else .015*sin(n),.019,-.223+n*.049),v(.077 if j==0 else .39+.061*sin(n),.002,.013),RED if j==0 else DARK,page).rotation.y=-.8*cos(n*.83) if j==0 else 0.
+			var heading=words(["MONTE RIO   /   1989","THE GROVE   •   STAFF","PLATE No. 04"][j],v(0,.026,.267),.485,DARK,page)
+			heading.rotation_degrees.x=-90
+			page.rotation_degrees.y=[-7,3,9][j]
 		var torch=item("lamp",asset("lamp",v(-.902,3.867,.436)),Vector3.UP*.08)
 		torch.scale=Vector3.ONE*1.65
-		var cloth=item("cloth",asset("cowl",v(-4.302,3.909,.501)),Vector3.UP*.15)
+		var cloth=item("cloth",asset("cowl",v(-3.53,4.019,-3.36)),Vector3.UP*.15)
 		cloth.scale=Vector3(.644,.32,.61)
 		cloth.find_children("*","MeshInstance3D")[0].material_override=cast.cloth()
 	else:
@@ -186,6 +200,7 @@ func facade(x,tint):
 	rod(v(.711,2.461,-1.107),.168,.242,0xffd18a,house_front,4)
 	if abs(x)<10:pool(v(.711,2.298,-1.107),0xffbd66,5.3,3.7,51,house_front)
 
+var headlights=[]
 func street(parked,commercial=false):
 	box(v(0,-.11,23),v(97,.19,26),0x3f4939,null,15)
 	box(v(0,.01,17),v(97,.033,8.48),0x37353b,null,7)
@@ -201,7 +216,12 @@ func street(parked,commercial=false):
 			asset("street_lamp_01",v(j*9+4,0,21.14)).scale=Vector3.ONE*1.41
 			pool(v(j*9+4,4.93,20.72),0xffcb89,13,6.4,53).rotation_degrees.x=-108
 	lamp(v(2.5,3.59,17.33),0xffce88,10,1.4)
-	if parked:sedan=vehicle(v(0,0,19),-90,false)
+	if parked:
+		sedan=vehicle(v(0,0,19),-90,false)
+		for side in [-1,1]:
+			var glow=lamp(v(-2.01,.71,19+side*.61),0xffe6bc,4.7,0.)
+			glow.light_volumetric_fog_energy=.86
+			headlights.append(glow)
 
 func flyer(p):
 	var f=group(p)
@@ -258,5 +278,5 @@ func outside():
 	sky(0x111c2c,0x7382ac,.018,.28)
 	street(false,true)
 	storefront()
-	for j in range(-3,4):flyer(v(j*9+4,1.66,21.437))
+	for j in range(-3,4):flyer(v(j*9+4,1.66,20.91))
 	lamp(v(4,2,20.38),CREAM,3,1.1)

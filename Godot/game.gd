@@ -31,6 +31,7 @@ var selected=0
 var hover=""
 var task=""
 var caption=""
+var tested_lamp=false
 var carry_lamp=false
 var robes=false
 var papers=0
@@ -51,6 +52,41 @@ var beat=0
 var cut=0
 var watching=0.
 var day=0
+
+var voice_script=JSON.parse_string(FileAccess.get_file_as_string("res://broadcasts.json"))
+var report=""
+var part=0
+var remaining=0.
+var heard=false
+var line_time=0.
+var key_time=0.
+var fade=0.
+var card_text=""
+var card_length=0.
+
+func start_voice(key):
+	report=key
+	part=0
+	voice_line()
+
+func voice_line():
+	caption=voice_script[lang][report][part]
+	remaining=audio.voice(lang,report,part)+.46
+
+func voice_tick(dt):
+	remaining-=dt
+	if remaining>0:return
+	part+=1
+	if part<voice_script[lang][report].size():
+		voice_line()
+		return
+	var previous=report
+	report=""
+	caption=""
+	if previous=="intro":card("place","diner",3.4)
+	elif previous!="missing":
+		heard=true
+		audio.play("click")
 
 func _ready():
 	var smoke=OS.get_cmdline_user_args().has("--smoke-test")
@@ -82,8 +118,23 @@ func _ready():
 	if smoke:call_deferred("smoke_test")
 
 func smoke_test():
+	for language_id in ["en","ru"]:
+		for key in voice_script[language_id]:
+			for i in voice_script[language_id][key].size():
+				var wav=load("res://audio/%s_%s_%d.wav"%[language_id,key,i])
+				if not wav or wav.get_length()<.5:
+					get_tree().quit(1)
+					return
+	for key in ["creak","wood01","wood02","wood03","leaves01","leaves02","wind"]:
+		if audio.clip(key).get_length()<=0:
+			get_tree().quit(1)
+			return
 	await get_tree().create_timer(.7).timeout
 	press(KEY_ENTER)
+	if state!="intro" or not audio.speech.playing:
+		get_tree().quit(1)
+		return
+	go("diner")
 	await get_tree().create_timer(.7).timeout
 	if state!="diner" or node_id!="diner" or not dial.visible or audio.clip("diner",true).data.is_empty():
 		get_tree().quit(1)
@@ -104,64 +155,111 @@ func mouse(lock):
 	if not test_mode:Input.mouse_mode=Input.MOUSE_MODE_CAPTURED if lock else Input.MOUSE_MODE_VISIBLE
 
 func pause_game(value):
+	if value and menu_open:return
+	settings_open=false
+	dragged=-1
 	user_pause=value
 	menu_open=value
 	menu_canvas.visible=value
+	if not value:credits.hide()
 	menu_index=0
 	menu_update()
 	audio.pause(value)
-	mouse(not value)
+	mouse(not value and not has_choices())
+
+func apply_options():
+	fx.set_shader_parameter("strength",level)
+	audio.volume(volume)
+	audio.levels(ambience,sfx)
+	if stage and stage.env:
+		get_viewport().scaling_3d_scale=[.68,.85,1.][quality]
+		stage.moon.shadow_enabled=quality>0
+		if RenderingServer.get_current_rendering_method()=="forward_plus":
+			stage.env.ssao_enabled=quality>0
+			stage.env.ssr_enabled=quality==2
+			stage.env.volumetric_fog_enabled=quality>0
+	if not seated and not looking and state in ["gate","trail","hunt","house","home"]:cam.fov=fov
+
+func language(code):
+	lang=code
+	read_language()
+	save_options()
+	menu_update()
 
 func menu_use(dir=1):
 	var key=menu_items[menu_index]
 	match key:
-		"start":go("diner")
+		"start":
+			pause_game(false)
+			state="intro"
+			start_voice("intro")
+			refresh()
 		"resume":pause_game(false)
 		"menu":go("title")
-		"quit":
-			exit_game()
+		"quit":exit_game()
 		"credits":legal()
 		"fullscreen":toggle_fullscreen()
-		"language":
-			lang="en" if lang=="ru" else "ru"
-			read_language()
-			if state=="title":
-				go("title")
-				menu_index=1
-		"noise":
-			level=clampf(snappedf(level+.1*dir,.1),0.,1.)
-			fx.set_shader_parameter("strength",level)
-		"volume":
-			volume=clampf(snappedf(volume+.1*dir,.1),0.,1.)
-			audio.volume(volume)
+		"settings","back":
+			settings_open=key=="settings"
+			menu_index=0 if settings_open else 1
+		"quality":quality=posmod(quality+dir,3)
+		_:
+			var r=RANGES[key]
+			set(key,clampf(snappedf(get(key)+r[2]*dir,r[2]),r[0],r[1]))
+	apply_options()
 	save_options()
 	menu_update()
+
+func slide(x):
+	var key=menu_items[dragged]
+	var r=RANGES[key]
+	set(key,snappedf(lerpf(r[0],r[1],clampf((x-612.)/282.,0.,1.)),r[2]))
+	apply_options()
+	menu_update()
+
+func menu_pointer(e):
+	if credits.visible:
+		if e is InputEventMouseButton and e.pressed and e.button_index==MOUSE_BUTTON_LEFT and e.position.y<59:credits.hide()
+		return
+	if e is InputEventMouseButton:
+		if e.button_index!=MOUSE_BUTTON_LEFT:return
+		if not e.pressed:
+			if dragged>=0:save_options()
+			dragged=-1
+			return
+		if switcher.visible and switcher.get_global_rect().has_point(e.position):
+			language("en" if e.position.x<1151 else "ru")
+			return
+	elif dragged>=0:
+		slide(e.position.x)
+		return
+	var idx=menu_hit(e.position)
+	if idx<0:return
+	menu_index=idx
+	menu_update()
+	if e is InputEventMouseButton:
+		if RANGES.has(menu_items[idx]):
+			dragged=idx
+			slide(e.position.x)
+		else:menu_use(-1 if e.position.x<870 else 1)
 
 func _input(e):
 	if e is InputEventKey and e.pressed and not e.echo:
 		press(e.physical_keycode if e.physical_keycode!=0 else e.keycode)
+	elif menu_open and (e is InputEventMouseMotion or e is InputEventMouseButton):menu_pointer(e)
 	elif e is InputEventMouseMotion:
-		if menu_open:
-			if not credits.visible and Rect2(91,197,563,343).has_point(e.position):
-				menu_index=clampi(int((e.position.y-197)/49),0,6)
-				menu_update()
-		elif has_choices():
+		if has_choices():
 			if Rect2(198,551,883,108).has_point(e.position):
 				selected=clampi(int((e.position.y-551)/54.),0,1)
 		elif can_look() and Input.mouse_mode==Input.MOUSE_MODE_CAPTURED:
-			yaw+=e.relative.x*.119
-			pitch=clampf(pitch+e.relative.y*.119,-76,78)
+			yaw+=e.relative.x*.119*sensitivity
+			pitch=clampf(pitch+e.relative.y*.119*sensitivity,-76,78)
 			if seated:yaw=clampf(yaw,-84,84)
 			if state=="ritual":
 				yaw=clampf(yaw,-65,65)
 				pitch=clampf(pitch,-33,54)
 	elif e is InputEventMouseButton and e.pressed and e.button_index==MOUSE_BUTTON_LEFT:
-		if credits.visible:return
-		if menu_open:
-			if Rect2(91,197,563,343).has_point(e.position):
-				menu_index=clampi(int((e.position.y-197)/49),0,6)
-				menu_use(-1 if e.position.x<274 else 1)
-		elif node_id!="":
+		if node_id!="":
 			if has_choices() and Rect2(198,551,883,108).has_point(e.position):selected=clampi(int((e.position.y-551)/54.),0,1)
 			press(KEY_SPACE)
 		else:mouse(true)
@@ -187,12 +285,20 @@ func press(key):
 		if key==KEY_ESCAPE:credits.hide()
 		return
 	if key==KEY_ESCAPE:
-		if state!="title":pause_game(not user_pause)
+		dragged=-1
+		if settings_open:
+			settings_open=false
+			menu_index=1
+			save_options()
+			menu_update()
+		elif state!="title":pause_game(not user_pause)
 		return
 	if menu_open:
-		if key in [KEY_UP,KEY_W]:menu_index=posmod(menu_index-1,7)
-		if key in [KEY_DOWN,KEY_S]:menu_index=(menu_index+1)%7
-		if key in [KEY_LEFT,KEY_RIGHT] and menu_index in [1,2,3]:menu_use(-1 if key==KEY_LEFT else 1)
+		if dragged>=0:return
+		if key==KEY_TAB and switcher.visible:language("ru" if lang=="en" else "en")
+		if key in [KEY_UP,KEY_W]:menu_index=posmod(menu_index-1,menu_items.size())
+		if key in [KEY_DOWN,KEY_S]:menu_index=(menu_index+1)%menu_items.size()
+		if key in [KEY_LEFT,KEY_RIGHT] and settings_open and menu_items[menu_index]!="back":menu_use(-1 if key==KEY_LEFT else 1)
 		elif key in [KEY_ENTER,KEY_SPACE]:menu_use()
 		menu_update()
 		return
@@ -200,7 +306,10 @@ func press(key):
 	if node_id!="":
 		var n=lines[node_id]
 		if shown<n.text.length():
-			if key in [KEY_SPACE,KEY_ENTER]:shown=n.text.length()
+			if key in [KEY_SPACE,KEY_ENTER]:
+				shown=n.text.length()
+				if has_choices():mouse(false)
+		elif line_time>0 and n.action=="" and n.choices.is_empty():return
 		elif n.action!="":
 			if key==KEY_E and hover==n.action:
 				audio.play(hover)
@@ -217,11 +326,13 @@ func press(key):
 				if key==KEY_2:selected=1
 				var choice=n.choices[selected].next
 				if choice=="promise":promise=true
+				mouse(true)
 				next(choice)
 		elif key in [KEY_SPACE,KEY_ENTER]:next(n.next)
 		return
 	if key==KEY_F and carry_lamp and not dressed and state in ["house","gate","trail","hunt"]:
 		torch.visible=not torch.visible
+		tested_lamp=true
 		audio.play("click")
 	if key==KEY_R and state=="trail" and -feet.z>=END-18 and robes and not dressed:
 		dressed=true
@@ -236,6 +347,13 @@ func talk(id,after=""):
 
 func next(id):
 	node_id=id
+	if id!="":
+		var words=lines[id].text.split(" ",false).size()
+		var rate=.422 if lang=="en" else .49
+		if state in ["house","gate"]:rate=.356 if lang=="en" else .421
+		line_time=maxf(1.7,.58+words*rate)
+		if id=="listen":audio.play("horn",.18,1.16)
+		if id=="p103":audio.play("click",.72)
 	shown=0
 	delay=0
 	selected=0
@@ -253,7 +371,7 @@ func next(id):
 			"watch":looking=true
 			"down":
 				ready_door=true
-				cam.fov=66
+				cam.fov=fov
 
 func has_choices():
 	return node_id!="" and shown>=lines[node_id].text.length() and lines[node_id].choices.size()>0
@@ -267,7 +385,10 @@ func can_look():
 func card(key,destination,duration=3.6):
 	wait=duration
 	transition=destination
-	card_label.text=t(key)
+	card_text=t(key).to_upper()
+	card_length=duration
+	card_label.text=""
+	black_card.modulate.a=1. if state=="black" else 0.
 	hover=""
 	caption=""
 
@@ -293,7 +414,7 @@ func place(x,y,z,a=0.,b=0.,sit=false):
 	crouch=false
 	dist=0.
 	stride=0.
-	cam.fov=32 if sit else 66
+	cam.fov=32 if sit else fov
 	pose(0,true)
 
 func pose(dt,snap=false):
@@ -305,6 +426,7 @@ func pose(dt,snap=false):
 	torch.quaternion=cam.quaternion if snap else torch.quaternion.slerp(cam.quaternion,1.-exp(-dt*13))
 
 func go(destination):
+	if destination!="credits":report=""
 	state=destination
 	clock=0.
 	beat=0
@@ -319,6 +441,8 @@ func go(destination):
 		load_place()
 	match state:
 		"title":
+			audio.pause(false)
+			settings_open=false
 			menu_open=true
 			user_pause=false
 			menu_index=0
@@ -326,11 +450,14 @@ func go(destination):
 			menu_update()
 			mouse(false)
 			dressed=false
-			stage.diner()
-			place(2.49,.04,-2.14,-33,6)
-			audio.loop("diner",.59)
+			stage.title_view()
+			place(0,0,0,0,-6)
+			cam.fov=55
+			audio.loop("wind",.56)
+			audio.loop("fire",.21)
 		"diner":
 			pause_game(false)
+			tested_lamp=false
 			promise=false
 			carry_lamp=false
 			robes=false
@@ -345,6 +472,7 @@ func go(destination):
 			looking=false
 			ready_door=false
 			watching=0.
+			heard=false
 			stage.house(late)
 			audio.loop("room",.58)
 			if late:
@@ -398,21 +526,28 @@ func go(destination):
 			card("","credits",3.1)
 		"credits":
 			load_place()
-			if cut==0:audio.play("outro")
+			if cut==0:
+				audio.play("outro")
+				start_voice("missing")
 			if cut==1:
 				stage.diner(true)
-				place(0,0,-.076,0,4)
+				place(0,0,-.33,0,3)
 			else:
 				stage.outside()
 				if cut==0:place(-3,0,13,31,-5)
-				else:place(4,0,19.89)
+				else:place(4,0,19.05,0,-1.7)
 			cam.fov=57 if cut==0 else 47
-			caption=t(["street","dinerboard","pole"][cut])
+			if report!="":caption=voice_script[lang][report][part]
+	apply_options()
 	refresh()
 
 func use_item(key):
 	hover=""
 	match key:
+		"receiver":
+			stage.things.erase(key)
+			audio.play("click")
+			start_voice("late" if state=="home" else "bulletin")
 		"map","print","letter":
 			papers+=1
 			stage.things.erase(key)
@@ -440,13 +575,15 @@ func use_item(key):
 		"join":go("ritual")
 
 func ready_to_go():
-	return papers==3 and carry_lamp and robes
+	return tested_lamp and heard and papers==3 and carry_lamp and robes
 
 func aim(only=""):
 	var best=1.2
 	var result=""
 	for key in stage.things:
 		if only!="" and key!=only:continue
+		if report!="":continue
+		if key=="window" and not heard:continue
 		if key=="out" and not ready_to_go():continue
 		if key=="open" and not ready_door:continue
 		var o=stage.things[key]
@@ -456,7 +593,7 @@ func aim(only=""):
 		if d>3.1 and key!="window":continue
 		if key=="window" and (d>5.6 or feet.y<2.8):continue
 		if key in ["out","open"] and feet.y>.31:continue
-		if key in ["lamp","cloth","map","print","letter"] and feet.y<2.95:continue
+		if key in ["receiver","lamp","cloth","map","print","letter"] and feet.y<2.95:continue
 		var a=rad_to_deg((-cam.basis.z).angle_to(ray))
 		var radius=.233 if only!="" else .391
 		if key in ["window","out","open"]:radius=1.27
@@ -470,16 +607,38 @@ func _process(dt):
 	tick(minf(.1,dt))
 
 func tick(dt):
+	if state in ["title","intro"] and not user_pause:
+		elapsed+=dt
+		stage.animate(elapsed,dt)
+		cam.position.x=.21*sin(elapsed*.13)
+		cam.rotation_degrees=Vector3(6+.64*sin(elapsed*.22),-2.+1.9*sin(elapsed*.13),0)
 	if menu_open:return
-	elapsed+=dt
+	if state!="intro":elapsed+=dt
+	key_time-=dt
 	if wait>0:
 		wait-=dt
-		if wait<=0:go(transition)
+		var progress=card_length-wait
+		black_card.modulate.a=1. if state=="black" else smoothstep(0,.62,progress)
+		var count=clampi(int((progress-.74)*15.),0,card_text.length())
+		if count>card_label.text.length():audio.play("tick",.84)
+		card_label.text=card_text.left(count)
+		if wait<=0:
+			fade=.54
+			card_label.text=""
+			go(transition)
+		refresh()
+		return
+	if fade>0:
+		fade=maxf(0,fade-dt)
+		black_card.modulate.a=fade/.54
+	if report!="":voice_tick(dt)
+	if state=="intro":
 		refresh()
 		return
 	stage.animate(elapsed,dt)
 	if node_id!="":
 		var n=lines[node_id]
+		line_time-=dt
 		if shown<n.text.length():
 			delay-=dt
 			var sound=false
@@ -489,7 +648,14 @@ func tick(dt):
 				delay+=.0294
 				if ch in [".","!","?",",","…"]:delay+=.099
 				elif ch!=" ":sound=true
-			if sound:audio.play("tick",.52,1.08 if n.who=="M" else .89)
+			if sound and key_time<=0:
+				audio.play("tick",.46,1.08 if n.who=="M" else .89)
+				key_time=.08
+			if has_choices():mouse(false)
+		if line_time<=0 and shown>=n.text.length() and n.action=="" and n.choices.is_empty():
+			next(n.next)
+			refresh()
+			return
 		if seated:cam.fov=lerpf(cam.fov,57. if meal() else 32.,1.-exp(-dt*5))
 		if meal():
 			task=n.action
@@ -510,6 +676,9 @@ func tick(dt):
 		"ritual":ceremony(dt)
 		"porch":porch()
 		"credits":
+			if cut==0:cam.position.x=-3.+clock*.081
+			elif cut==1:cam.position.z=.33-clock*.009
+			else:cam.position.z=-19.05-clock*.017
 			if clock>=9:
 				cut+=1
 				if cut==3:card("end","title",4.6)
@@ -517,8 +686,8 @@ func tick(dt):
 	refresh()
 
 func walk(dt,axis,low,run):
-	crouch=low or (state=="gate" and feet.z<.24)
-	var speed=1.28 if crouch else 5.4 if state=="hunt" and run else 1.86
+	crouch=low
+	var speed=1.28 if crouch else 5.4 if state=="hunt" and run else 3.04 if state=="trail" else 1.86
 	var delta=axis.limit_length()*speed*dt
 	var old=feet
 	var p=feet+Basis(Vector3.UP,-deg_to_rad(yaw))*v(delta.x,0,delta.y)
@@ -557,7 +726,8 @@ func walk(dt,axis,low,run):
 	stride+=step
 	if stride>.81:
 		stride=0.
-		audio.play(("wood" if state in ["house","home"] else "needles")+str(randi()%4),.28 if low else .72,randf_range(.91,1.09))
+		var indoors=state in ["house","home"]
+		audio.play(("wood0" if indoors else "leaves0")+str(randi_range(1,3 if indoors else 2)),.32 if low else .82,randf_range(.91,1.09))
 
 func update_area(dt):
 	var z=-feet.z
@@ -569,7 +739,16 @@ func update_area(dt):
 			yaw=clampf(yaw,-30,30)
 			pitch=clampf(pitch,4,36)
 			if rad_to_deg((-cam.basis.z).angle_to(stage.sedan.position+Vector3.UP-cam.position))<17:watching+=dt
+			var blink=false
+			for i in 3:
+				var since=watching-12.-i*.91
+				if since>0 and since<.32:blink=true
+			for light in stage.headlights:light.light_energy=3.9 if blink else 0.
+			if watching>=12 and beat==0:
+				audio.play("click",.54,.8)
+				beat=1
 			if watching>=30:
+				caption=""
 				looking=false
 				yaw=55
 				pitch=12
@@ -577,6 +756,9 @@ func update_area(dt):
 				talk("waited","down")
 		else:
 			task=("door" if ready_door else "look") if state=="home" else ("ready" if ready_to_go() else "prep")
+			if report!="":task=""
+			elif not heard and (state=="home" or papers==3):task="tune"
+			elif state=="house" and carry_lamp and not tested_lamp:task="test"
 			hover=aim()
 		return
 	cover=false
@@ -635,6 +817,7 @@ func update_area(dt):
 		talk("hollow")
 	elif z>354 and not second:
 		second=true
+		audio.play("creak",.52)
 		talk("ridge")
 	elif z>END-18 and not dressed:task="robe"
 	elif dressed:
@@ -711,12 +894,18 @@ func porch():
 				stage.visitors.append(man)
 				man.scale=Vector3(1.09,1.136,1.09)
 		var time=clock-1.65
-		var z=17.82-minf(.46,time*.55)-maxf(0,time-.86)*1.13
-		var x=lerpf(.74,.57,clampf(time/6.,0,1))
+		var z=18.41-.56*smoothstep(0,.86,time)-maxf(0,time-.86)*1.21
+		var x=lerpf(.87,.57,smoothstep(.86,6.,time))
+		if time>1.3 and beat==1:
+			audio.play("door",.39,1.32)
+			beat=2
+		if time>1.6 and time>1.6+(beat-2)*.55:
+			audio.play("wood0"+str(1+beat%3),.15+.067*time,.87)
+			beat+=1
 		for j in 2:
 			var man=stage.visitors[j]
 			var k=sin(time*6+j*2)
-			man.position=v(x*(2*j-1),.037*abs(k),z+j*.28)
+			man.position=v(x*(2*j-1),-.63*(1.-smoothstep(0,.65,time))+.037*abs(k),z+j*.28)
 			man.rotation_degrees=Vector3(0,k*4,k*2)
 			stage.cast.walk(man,k)
 		fx.set_shader_parameter("stress",time*.13)
@@ -724,18 +913,27 @@ func porch():
 
 func refresh():
 	menu_canvas.visible=menu_open
-	black_card.visible=wait>0
+	black_card.visible=wait>0 or fade>0
 	dial.visible=node_id!="" and not meal() and wait<=0
 	film.visible=not dial.visible and not menu_open and wait<=0
 	if dial.visible:draw_line(lines[node_id],shown,selected)
 	fx.set_shader_parameter("hood",1. if dressed else 0.)
 	if not film.visible:return
 	objective.text=t(task)
-	if task=="prep":objective.text+="    "+str(papers)+"/3  ·  "+str(int(carry_lamp)+int(robes))+"/2"
-	if task=="watch":objective.text+="    "+str(int(watching))+"/30"
+	if task=="prep":
+		objective.text=local("Desk papers  ","Бумаги на столе  ")+str(papers)+"/3"
+		if not carry_lamp:objective.text+=local("    •    Desk flashlight","    •    Фонарик на столе")
+		if not robes:objective.text+=local("    •    Robes on sofa","    •    Мантии на диване")
+	if task=="test":objective.text=local("[F]   Test the flashlight.","[F]   Проверьте фонарик.")
+	if task=="tune":objective.text=local("Play the radio tape on the left end of the desk.","Включите запись эфира на левом краю стола.")
+	if state=="credits":objective.text=t(["street","dinerboard","pole"][cut])
+	if task=="watch" and watching>14 and watching<20:
+		caption=local("Three blinks. Marcus took his hand off the glass.","Три вспышки. Маркус убрал руку со стекла.")
+	elif task=="watch":caption=""
 	if task=="convoy":objective.text+="    "+str(clampi(1+floori((clock*3.1-26)/16),0,4))+"/4"
 	reticle.visible=task!=""
 	prompt.text=("[E]   "+t(hover)) if hover!="" else ""
+	if hover=="receiver":prompt.text=local("[E]   Play the recording","[E]   Включить запись")
 	cloak.text=t("hidden") if cover else ""
 	danger.visible=maxf(stress,exposure)>.045
 	meter.size.x=268*maxf(stress,exposure)

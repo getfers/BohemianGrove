@@ -58,11 +58,11 @@
     },
     {
       "id": "later",
-      "text": "One week later. Evening."
+      "text": "One week later"
     },
     {
       "id": "tonight",
-      "text": "The next night."
+      "text": "The next night"
     },
     {
       "id": "road",
@@ -218,7 +218,7 @@
     },
     {
       "id": "pole",
-      "text": "Outside Marcus’s house"
+      "text": "Monte Rio • River Road"
     },
     {
       "id": "M",
@@ -306,6 +306,38 @@
       "id": "p5",
       "who": "N",
       "text": "The syrup had soaked all the way through. Marcus hadn't touched his.",
+      "next": "p5b0",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p5b0",
+      "who": "L",
+      "text": "Can you pass the maple syrup?",
+      "next": "p5b1",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p5b1",
+      "who": "M",
+      "text": "You want some pancake with that?",
+      "next": "p5b2",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p5b2",
+      "who": "L",
+      "text": "Dude. It's a little bottle.",
+      "next": "p5b3",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p5b3",
+      "who": "M",
+      "text": "It's the second little bottle. She's gonna make us buy the next one.",
       "next": "p6",
       "action": "",
       "choices": []
@@ -790,8 +822,64 @@
       "id": "p49",
       "who": "N",
       "text": "He'd known about the move for a month. That was the first time he'd mentioned it.",
-      "next": "p50",
+      "next": "p49b0",
       "action": "bite",
+      "choices": []
+    },
+    {
+      "id": "p49b0",
+      "who": "L",
+      "text": "You can still come over. It's like an hour on the bus.",
+      "next": "p49b1",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p49b1",
+      "who": "M",
+      "text": "Yeah, I checked. Last one back leaves at four ten.",
+      "next": "p49b2",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p49b2",
+      "who": "L",
+      "text": "You checked?",
+      "next": "p49b3",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p49b3",
+      "who": "M",
+      "text": "Shut up. Pass me the butter.",
+      "next": "p49b4",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p49b4",
+      "who": "N",
+      "text": "I slid the little paper cup across the table. He peeled the foil off in one piece.",
+      "next": "p49b5",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p49b5",
+      "who": "M",
+      "text": "What am I supposed to do when I can't sleep? Flash the new neighbors?",
+      "next": "p49b6",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "p49b6",
+      "who": "L",
+      "text": "Start with three blinks. Saves you having to talk to them.",
+      "next": "p50",
+      "action": "",
       "choices": []
     },
     {

@@ -12,7 +12,19 @@ var ui={}
 var lang="ru"
 var level=.72
 var volume=.77
+var ambience=.72
+var sfx=.83
+var sensitivity=1.
+var fov=69.
+var quality=2
+var fullscreen=false
+var settings_open=false
 var menu_items=[]
+var switcher
+var tracks=[]
+var values=[]
+var dragged=-1
+const RANGES={"volume":[0.,1.,.05],"ambience":[0.,1.,.05],"sfx":[0.,1.,.05],"sensitivity":[.2,2.4,.1],"fov":[55.,95.,1.],"level":[0.,1.,.05]}
 var menu_index=0
 var menu_background
 var menu_canvas
@@ -72,6 +84,8 @@ func txt(parent,x,y,w,h,size,tint=IVORY,align=HORIZONTAL_ALIGNMENT_LEFT):
 	l.add_theme_constant_override("shadow_offset_x",2)
 	l.add_theme_constant_override("shadow_offset_y",2)
 	l.add_theme_constant_override("line_spacing",0)
+	l.add_theme_color_override("font_outline_color",Color(0,0,0,.68))
+	l.add_theme_constant_override("outline_size",4)
 	l.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	return l
 
@@ -81,6 +95,9 @@ func make_ui():
 		lang=settings.get_value("play","language","ru" if OS.get_locale_language()=="ru" else "en")
 		level=settings.get_value("play","tape",.72)
 		volume=settings.get_value("play","volume",.77)
+		for key in ["ambience","sfx","sensitivity","fov","quality","fullscreen"]:
+			set(key,settings.get_value("play",key,get(key)))
+		if fullscreen:apply_window()
 	read_language()
 	hud=CanvasLayer.new()
 	add_child(hud)
@@ -96,25 +113,34 @@ func make_ui():
 	cloak=txt(film,976,54,258,41,18,GOLD,HORIZONTAL_ALIGNMENT_RIGHT)
 	danger=rect(film,505,115,270,7,BLACK)
 	meter=rect(danger,1,1,268,5,Color("#df7149"))
-	sub_back=rect(film,126,562,1028,86,BLACK)
+	sub_back=rect(film,126,562,1028,86,Color.TRANSPARENT)
 	subtitle=txt(sub_back,24,5,980,76,23,IVORY,HORIZONTAL_ALIGNMENT_CENTER)
-	dial=rect(hud,174,419,932,251,BLACK)
-	rect(dial,0,0,4,43,GOLD)
+	dial=rect(hud,174,419,932,251,Color.TRANSPARENT)
 	speaker=txt(dial,26,10,510,29,17,GOLD)
-	say=txt(dial,26,39,880,87,23)
+	say=txt(dial,26,39,880,87,22)
 	advance=txt(dial,545,9,359,30,16,DIM,HORIZONTAL_ALIGNMENT_RIGHT)
 	for j in 2:choices.append(txt(dial,25,132+54*j,882,52,19))
 	black_card=rect(hud,0,0,1280,720,Color.BLACK)
 	card_label=txt(black_card,86,267,1108,186,32,IVORY,HORIZONTAL_ALIGNMENT_CENTER)
-	menu_canvas=rect(hud,0,0,1280,720,Color(0,0,0,.22))
-	menu_background=rect(menu_canvas,57,39,637,642,BLACK)
-	rect(menu_background,0,0,6,91,GOLD)
-	menu_info=txt(menu_background,38,24,571,33,17,GOLD)
-	title_label=txt(menu_background,34,59,588,91,60)
-	for j in 7:
-		var line=rect(menu_background,34,158+j*49,563,44,Color.TRANSPARENT)
-		menu_rows.append(txt(line,12,0,536,44,21))
-	menu_tip=txt(menu_background,38,508,563,116,16,DIM)
+	menu_canvas=rect(hud,0,0,1280,720,Color.TRANSPARENT)
+	menu_background=rect(menu_canvas,0,0,1280,720,Color.TRANSPARENT)
+	menu_info=txt(menu_background,82,265,685,31,17,GOLD)
+	title_label=txt(menu_background,74,294,817,108,84,Color("ff675c"))
+	var fat=FontVariation.new()
+	fat.base_font=ThemeDB.fallback_font
+	fat.variation_embolden=.85
+	title_label.add_theme_font_override("font",fat)
+	say.add_theme_font_override("font",fat)
+	switcher=txt(menu_canvas,1056,32,158,50,21,Color.WHITE,HORIZONTAL_ALIGNMENT_RIGHT)
+	for j in 9:
+		var line=rect(menu_background,0,0,810,49,Color.TRANSPARENT)
+		menu_rows.append(txt(line,12,0,355,49,22,Color.WHITE))
+		var bar=rect(line,375,23,282,3,Color(.7,.74,.77,.48))
+		var fill=rect(bar,0,0,1,3,GOLD)
+		rect(fill,0,-6,5,15,IVORY)
+		tracks.append(fill)
+		values.append(txt(line,372,0,408,49,20,IVORY,HORIZONTAL_ALIGNMENT_RIGHT))
+	menu_tip=txt(menu_background,83,540,774,126,17,DIM)
 	credits=TextEdit.new()
 	menu_canvas.add_child(credits)
 	credits.position=Vector2(103,59)
@@ -131,6 +157,8 @@ func save_options():
 	settings.set_value("play","language",lang)
 	settings.set_value("play","tape",level)
 	settings.set_value("play","volume",volume)
+	for key in ["ambience","sfx","sensitivity","fov","quality","fullscreen"]:
+		settings.set_value("play",key,get(key))
 	settings.save("user://settings.cfg")
 
 func legal():
@@ -145,20 +173,54 @@ func legal():
 	credits.scroll_vertical=0
 	credits.show()
 
+func menu_hit(pos):
+	for i in menu_items.size():
+		if menu_rows[i].get_parent().get_global_rect().has_point(pos):return i
+	return -1
+
 func menu_update():
-	title_label.text=t("pause" if user_pause else "title")
+	var options=settings_open
+	menu_items=RANGES.keys()+["fullscreen","quality","back"] if options else ["resume" if user_pause else "start","settings","menu" if user_pause else "credits","quit"]
+	menu_background.color=Color(.006,.011,.021,.87 if options else (.62 if user_pause else .09))
+	switcher.visible=not options and not user_pause
+	switcher.text="▸ EN   /   RU" if lang=="en" else "EN   /   ▸ RU"
+	menu_info.visible=not options
 	menu_info.text=t("place")
-	menu_items=["resume" if user_pause else "start","language","noise","volume","fullscreen","menu" if user_pause else "credits","quit"]
-	menu_tip.text=t("controls")+"\n"+local("Space • Continue     1 / 2 • Answer     F11 • Fullscreen","Пробел • Далее     1 / 2 • Ответ     F11 • Полный экран")+"\n"+t("fiction")
-	var names={"language":local("Language","Язык")+"      ‹  "+("Русский" if lang=="ru" else "English")+"  ›",
-		"noise":t("vhs")+"      ‹  "+str(roundi(level*100))+"%  ›","volume":local("Volume","Громкость")+"      ‹  "+str(roundi(volume*100))+"%  ›",
-		"fullscreen":local("Toggle fullscreen","На весь экран / В окно"),"credits":local("Credits & licenses","Авторы и лицензии")}
-	for j in 7:
+	title_label.text=local("SETTINGS","НАСТРОЙКИ") if options else t("pause" if user_pause else "title")
+	title_label.position=Vector2(244,35) if options else Vector2(74,294)
+	title_label.add_theme_font_size_override("font_size",39 if options else (74 if lang=="ru" else 85))
+	menu_tip.text=local("← →   Adjust      Esc   Back","← →   Изменить      Esc   Назад") if options else (t("controls") if user_pause else t("fiction"))
+	menu_tip.position=Vector2(252,570) if options else Vector2(82,543)
+	var names={"start":local("Play","Играть"),"quit":local("Exit","Выход"),"settings":local("Settings","Настройки"),
+		"volume":local("Master volume","Общая громкость"),"ambience":local("Ambience","Окружение"),"sfx":local("Sound effects","Эффекты"),
+		"sensitivity":local("Mouse sensitivity","Чувствительность мыши"),"fov":local("Field of view","Угол обзора"),
+		"level":local("VHS intensity","Сила фильтра VHS"),"fullscreen":local("Display mode","Режим экрана"),
+		"quality":local("Graphics quality","Качество графики"),"credits":local("Credits","Авторы"),"back":local("Back","Назад")}
+	for j in 9:
 		var l=menu_rows[j]
+		var line=l.get_parent()
+		line.visible=j<menu_items.size()
+		if not line.visible:continue
+		line.position=Vector2(237,149+j*51) if options else Vector2(913,227+j*67)
+		line.size.x=810 if options else 350
+		var key=menu_items[j]
 		var on=menu_index==j
-		l.text=("›   " if on else "    ")+names.get(menu_items[j],t(menu_items[j]))
-		l.get_parent().color=Color(.88,.61,.36,.15) if on else Color.TRANSPARENT
-		l.add_theme_color_override("font_color",GOLD if on else IVORY)
+		l.text=("›   " if on else "    ")+names.get(key,t(key))
+		l.add_theme_font_size_override("font_size",21 if options else 29)
+		line.color=Color(.88,.68,.44,.11) if on and options else Color.TRANSPARENT
+		l.add_theme_color_override("font_color",GOLD if on else Color.WHITE)
+		var bar=tracks[j]
+		bar.get_parent().visible=RANGES.has(key)
+		var val=values[j]
+		val.text=""
+		if RANGES.has(key):
+			var r=RANGES[key]
+			bar.size.x=282*inverse_lerp(r[0],r[1],get(key))
+			bar.get_child(0).position.x=bar.size.x
+			val.text=str(roundi(get(key)*100))+"%"
+			if key=="fov":val.text=str(int(fov))+"°"
+		if key=="quality":val.text="‹   "+local(["Low","Medium","High"],["Низкое","Среднее","Высокое"])[quality]+"   ›"
+		if key=="fullscreen":val.text="‹   "+(local("Fullscreen","Полный экран") if fullscreen else local("Windowed","Оконный"))+"   ›"
 
 func draw_line(n,reveal,selection):
 	var choosing=reveal>=n.text.length() and n.choices.size()>0
@@ -167,7 +229,7 @@ func draw_line(n,reveal,selection):
 	speaker.text=t(n.who).to_upper()
 	say.text=n.text
 	say.visible_characters=reveal
-	advance.text=t("select" if choosing else "advance")
+	advance.text=t("select") if choosing else ""
 	for i in 2:
 		var l=choices[i]
 		l.visible=choosing and i<n.choices.size()
@@ -175,7 +237,11 @@ func draw_line(n,reveal,selection):
 			l.text=("■   " if i==selection else "     ")+str(i+1)+"   "+n.choices[i].text
 			l.add_theme_color_override("font_color",GOLD if i==selection else DIM)
 
+func apply_window():
+	if not test_mode:DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if fullscreen else DisplayServer.WINDOW_MODE_WINDOWED)
+
 func toggle_fullscreen():
-	if test_mode:return
-	var full=DisplayServer.window_get_mode()==DisplayServer.WINDOW_MODE_FULLSCREEN
-	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if full else DisplayServer.WINDOW_MODE_FULLSCREEN)
+	fullscreen=not fullscreen
+	apply_window()
+	save_options()
+	menu_update()

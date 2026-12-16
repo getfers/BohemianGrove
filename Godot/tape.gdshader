@@ -19,8 +19,8 @@ void fragment(){
 	float frame=floor(TIME*24.);
 	uv+=d*r*.015*k;
 	float row=hash(vec2(floor(uv.y*310.),frame))-.5;
-	uv.x+=k*(row*.00035+panic*(row*.003+band*.017*sin(uv.y*119.+TIME*6.)+.002*sin(uv.y*32.+TIME*4.)));
-	vec2 shift=k*d*(.005*r+.0004+.009*panic);
+	uv.x+=k*(row*.00035+panic*(row*.001+band*.002));
+	vec2 shift=k*d*(.005*r+.0004+.003*panic);
 	vec3 c=texture(screen,uv).rgb;
 	c.r=texture(screen,uv+shift).r;
 	c.b=texture(screen,uv-shift).b;

@@ -1,0 +1,46 @@
+{
+  "en": {
+    "intro": [
+      "My name's Leo. I was seventeen the summer my mom put the house up for sale.",
+      "Marcus lived four doors down. His kitchen window lined up with mine. We used to talk with flashlights.",
+      "One blink meant you up? Two meant yeah. Three meant my dad's coming, knock it off.",
+      "I keep thinking about that last Friday at the diner. There was still time to change our minds."
+    ],
+    "bulletin": [
+      "This is River Radio in Monte Rio. It's nine fifteen, and a little cooler tonight along the Russian River.",
+      "A heads-up if you're headed west. Private coaches are arriving for the annual gathering at Bohemian Grove.",
+      "The last bus to the coast will pick up outside the library tonight. The usual stop won't be in service.",
+      "And to the kid who left his printing on the counter at the library, it's in a folder under your name."
+    ],
+    "late": [
+      "You're listening to River Radio. It's a quarter to eleven. We've got one more dedication before the news.",
+      "This one's for the boys on the end of Alder Street. No names here. It just says, you left something at the lake."
+    ],
+    "missing": [
+      "The search continues in Monte Rio for two missing teenagers. Leo and Marcus, both seventeen, were last seen on Saturday night.",
+      "Volunteers are meeting at the diner on River Road tomorrow morning. The families have asked that the posters stay up."
+    ]
+  },
+  "ru": {
+    "intro": [
+      "Меня зовут Лео. Мне было семнадцать, когда мама выставила наш дом на продажу.",
+      "Маркус жил через четыре дома. Из моего окна было видно его кухню. Мы переговаривались фонариками.",
+      "Мигнёшь раз — ты спишь? Два — нет. А три — папа идёт, хватит.",
+      "Я всё время вспоминаю ту пятницу в закусочной. Тогда мы ещё могли передумать."
+    ],
+    "bulletin": [
+      "Вы слушаете Радио Реки. В Монте Рио девять пятнадцать. Сегодня на берегу Русской реки прохладнее обычного.",
+      "Вниманию тех, кто едет на запад. В Богемскую рощу прибывают автобусы с гостями ежегодного слёта.",
+      "Последний автобус до побережья сегодня отправится от библиотеки. Обычная остановка закрыта.",
+      "И ещё. Парень, который забыл распечатки на стойке в библиотеке, мы убрали их в папку с твоим именем."
+    ],
+    "late": [
+      "В эфире Радио Реки. Без четверти одиннадцать. Перед новостями ещё одна песня по заявке.",
+      "Для ребят с конца Ольховой улицы. Имена не указаны. Тут просто написано — вы кое-что забыли у озера."
+    ],
+    "missing": [
+      "В Монте Рио продолжаются поиски двух пропавших подростков. Лео и Маркуса в последний раз видели в субботу вечером. Обоим по семнадцать лет.",
+      "Завтра утром добровольцы собираются у закусочной на Ривер Роуд. Родители просят не снимать объявления."
+    ]
+  }
+}

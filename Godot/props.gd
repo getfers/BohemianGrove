@@ -292,11 +292,13 @@ func vehicle(p,angle,suv):
 	var t=group(p)
 	t.rotation_degrees.y=angle
 	var car=asset("car" if suv else "car2",Vector3.ZERO,t)
-	if suv:car.rotation.y=PI
+	if suv:
+		car.rotation.y=PI
+		car.scale=Vector3(1.19,1.31,1.22)
 	for mesh in car.find_children("*","MeshInstance3D"):
 		var paintwork=mesh.mesh.surface_get_material(0).duplicate()
 		paintwork.texture_filter=BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS
-		paintwork.albedo_color=Color("81899c") if not suv else Color("737677")
+		paintwork.albedo_color=Color("373941")
 		paintwork.metallic=.23
 		paintwork.roughness=.28
 		mesh.material_override=paintwork
@@ -304,7 +306,7 @@ func vehicle(p,angle,suv):
 		for i in [-1,1]:
 			var l=SpotLight3D.new()
 			t.add_child(l)
-			l.position=v(.617*i,.67,2.14)
+			l.position=v(.734*i,.878,2.63)
 			l.rotation_degrees.x=-7
 			l.spot_range=18
 			l.spot_angle=24

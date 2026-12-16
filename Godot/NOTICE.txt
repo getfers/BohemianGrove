@@ -2,7 +2,13 @@ Bohemian Grove - Last Refill
 Game engine: Godot Engine 4.5.1. https://godotengine.org/license/
 Open the Credits screen in the game to read the engine and third-party notices.
 Original game fiction, sound design and scene direction by the Last Refill project.
-No voice acting or recordings of real ceremonies are used.
+Original narration and fictional local radio bulletins synthesized offline with Windows SAPI (David, Zira, Irina).
+Ceremonial sounds are original synthesis. No real ceremony recordings were used.
+
+CC0 recordings — https://creativecommons.org/publicdomain/zero/1.0/
+Wood and leaves — TinyWorlds (https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud)
+Wind, filtered and looped — Bashar3A (https://opengameart.org/content/mild-wind-background-noise)
+Tree creaking — AntumDeluge (https://opengameart.org/content/tree-creaking)
 
 Third-party 3D models and textures in res://library/
 CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/
@@ -36,3 +42,4 @@ Laminate Floor — Dario Barresi, Dimitrios Savva (https://polyhaven.com/a/lamin
 Vintage Flashlight — Omar M. El-Safy (https://polyhaven.com/a/vintage_flashlight)
 Vintage Oil Lamp — Monsta3D (https://polyhaven.com/a/vintage_oil_lamp)
 Bar Chair Round 01 — Dairon Sanchez (https://polyhaven.com/a/bar_chair_round_01)
+Cassette Player — Oday Abuzaeed (https://polyhaven.com/a/cassette_player)
