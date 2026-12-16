@@ -2,9 +2,7 @@ extends "res://props.gd"
 
 func booth(x,z):
 	var t=group(v(x,0,z))
-	box(v(0,.728,0),v(2.42,.085,1.32),0xe9c291,t)
-	box(v(0,.67,0),v(2.437,.039,1.335),0xb6b8ad,t)
-	rod(v(0,.35,0),.19,.7,DARK,t)
+	asset("wooden_table_02",Vector3.ZERO,t).scale=Vector3(2.12,.965,1.871)
 	for i in [-1,1]:
 		box(v(0,.257,1.01*i),v(2.45,.49,.64),RED,t)
 		box(v(0,.65,1.34*i),v(2.45,1.26,.17),RED,t)
@@ -62,8 +60,7 @@ func diner(outro=false):
 	box(v(4,.59,5.63),v(10,1.18,.61),RED)
 	box(v(6.12,1.62,0),v(.18,3.3,12),WOOD)
 	for j in 7:
-		rod(v(.8*j,.392,4.83),.105,.781,0xa59575)
-		rod(v(.8*j,.812,4.83),.46,.158,RED)
+		asset("stool",v(.8*j,0,4.83)).scale=Vector3.ONE*1.123
 		box(v(.81*j,2.2,6.85),v(.756,1,.072),0x282525)
 		words(labels["board"+str(j)],v(.81*j,2.29,6.79),.527,CREAM)
 		words("$ "+str(j+2)+".99",v(.81*j,2.04,6.79),.396,0xf5ab71)
@@ -79,9 +76,8 @@ func diner(outro=false):
 		flyer(v(0,1.5,1.396))
 		return
 	friend=human(v(0,-.344,.989))
-	friend.rotation_degrees.y=-5
-	friend.get_node("Sleeve1").rotation_degrees.z=16
-	shadows(lamp(v(.818,1.63,.628),0xffdcaf,2.41,.532))
+	friend.rotation_degrees.y=3
+	shadows(lamp(v(.818,1.63,.628),0xffdcaf,2.41,.73))
 	rod(v(0,.789,.38),.44,.038,CREAM)
 	rod(v(0,.849,.38),.341,.091,0xd78b3e)
 	var stack=item("bite",group(v(-.08,.79,-.374)),Vector3.UP*.12)
@@ -93,12 +89,8 @@ func diner(outro=false):
 		box(v(.013,.036,0),v(.066,.019,.058),0xffde86,cake)
 		plates.append(cake)
 	var mug=item("sip",group(v(.338,.775,-.359)),Vector3.UP*.12)
-	rod(v(0,.039,0),.187,.074,CREAM,mug)
-	for j in 16:
-		var a=j*PI/8
-		box(v(.09*sin(a),.106,.09*cos(a)),v(.039,.181,.012),CREAM,mug).rotation.y=-a
-	ball(v(.119,.106,0),v(.114,.1,.036),CREAM,mug)
-	coffee=rod(v(0,.177,0),.174,.009,0x341e11,mug)
+	asset("mug",Vector3.ZERO,mug).scale=Vector3.ONE*1.39
+	coffee=rod(v(-.028,.154,0),.138,.006,0x331906,mug)
 	box(v(-.375,.784,-.377),v(.024,.018,.329),0x9d8c79)
 	for i in 4:box(v(-.401+.015*i,.783,-.187),v(.009,.013,.072),0x9d8c79)
 	box(v(.449,.782,.236),v(.163,.022,.28),DARK).rotation_degrees.y=16
@@ -144,8 +136,8 @@ func house(late):
 	box(v(-3.55,3.4,-3.36),v(3.44,.8,1.1),0x4c4944)
 	box(v(-3.55,3.81,-3.88),v(3.44,1.16,.19),0x79604c)
 	for j in 3:box(v(-4.6+j*1.05,3.85,-3.45),v(.958,.226,.92),0x7d6855)
-	box(v(-2.87,3.424,.53),v(4.66,.848,1.05),WOOD)
-	box(v(-2.87,3.835,.53),v(4.77,.046,1.11),0x845d43)
+	for i in [-1,1]:
+		asset("wooden_table_02",v(-2.87+1.174*i,3,.53)).scale=Vector3(2.06,1.086,1.588)
 	box(v(.2,3.008,-2.05),v(3.08,.013,2.46),0x6a2a27)
 	for j in 6:box(v(.2,3.018,-3.13+j*.42),v(3.08,.006,.045),0xb37653)
 	rod(v(-5.09,4.13,.77),.045,.58,DARK)
@@ -158,13 +150,11 @@ func house(late):
 			box(Vector3.ZERO,v(.612,.032,.697),CREAM,page)
 			for n in 6:
 				box(v(.02*sin(n),.019,-.223+n*.085),v(.469 if j==2 else .28+.04*n,.005,.083 if j==2 else .022),RED if j==0 else DARK,page).rotation.y=.38*sin(n) if j==0 else 0.
-		var torch=item("lamp",group(v(-.902,3.963,.436)))
-		rod(Vector3.ZERO,.151,.541,DARK,torch,8).rotation.x=PI/2
-		for j in 9:rod(v(0,0,.191-j*.041),.165,.019,0x353335,torch,9).rotation.x=PI/2
-		rod(v(0,0,-.245),.222,.143,0xeac362,torch).rotation_degrees.x=90
-		var cloth=item("cloth",group(v(-4.302,4.037,.501)))
-		for j in 4:cast.rings(cloth,[[-.167+.082*j,.475,.341],[-.127+.082*j,.521,.375],[-.079+.082*j,.496,.366]],0x29242d,.047,6,34)
-		box(v(0,.174,0),v(.079,.021,.765),0xa07d50,cloth)
+		var torch=item("lamp",asset("lamp",v(-.902,3.867,.436)),Vector3.UP*.08)
+		torch.scale=Vector3.ONE*1.65
+		var cloth=item("cloth",asset("cowl",v(-4.302,3.909,.501)),Vector3.UP*.15)
+		cloth.scale=Vector3(.644,.32,.61)
+		cloth.find_children("*","MeshInstance3D")[0].material_override=cast.cloth()
 	else:
 		box(v(1.34,3.224,-2.77),v(.763,.421,.51),0x261e28)
 	street(late)
@@ -197,7 +187,7 @@ func facade(x,tint):
 	if abs(x)<10:pool(v(.711,2.298,-1.107),0xffbd66,5.3,3.7,51,house_front)
 
 func street(parked,commercial=false):
-	box(v(0,-.11,23),v(97,.19,26),0x3f4939,null,12)
+	box(v(0,-.11,23),v(97,.19,26),0x3f4939,null,15)
 	box(v(0,.01,17),v(97,.033,8.48),0x37353b,null,7)
 	for j in range(-10,11):
 		box(v(j*2.254,.038,22.07),v(2.24,.137,1.746),0x746e64,null,3)
@@ -208,10 +198,8 @@ func street(parked,commercial=false):
 		box(v(j*9+4,8,21.64),v(.15,.14,2.1),WOOD)
 		for k in [-1,0,1]:box(v(j*9,8.09,21.64+k*.78),v(9,.023,.023),DARK)
 		if abs(j)<2:
-			box(v(j*9+4,5.95,20.36),v(.129,.133,2.563),0xa7a29a)
-			ball(v(j*9+4,5.85,19.1),v(.632,.241,.947),0x444547,null,8)
-			ball(v(j*9+4,5.768,19.1),v(.481,.134,.665),CREAM,null,4)
-			pool(v(j*9+4,5.63,19.1),0xffcb89,13,6.4,53).rotation_degrees.x=-108
+			asset("street_lamp_01",v(j*9+4,0,21.14)).scale=Vector3.ONE*1.41
+			pool(v(j*9+4,4.93,20.72),0xffcb89,13,6.4,53).rotation_degrees.x=-108
 	lamp(v(2.5,3.59,17.33),0xffce88,10,1.4)
 	if parked:sedan=vehicle(v(0,0,19),-90,false)
 
@@ -222,12 +210,13 @@ func flyer(p):
 	words(labels.names,v(0,-.278,-.023),.749,DARK,f)
 	words(labels.last,v(0,-.437,-.024),.737,DARK,f)
 	for i in [-1,1]:
-		box(v(i*.19,.061,-.024),v(.335,.435,.01),0x544e45,f,4)
-		var portrait=human(v(i*.19,-1.041,-.065),-9*i,"leo" if i<0 else "marcus",f)
-		portrait.scale=Vector3.ONE*.68
-		for node in portrait.get_children():
-			if node.name!="Head":node.hide()
-		cast.rings(portrait,[[1.345,.211,.143],[1.401,.212,.149],[1.456,.172,.128],[1.517,.079,.084]],0x31343c if i<0 else 0x334639,.021)
+		var picture=Sprite3D.new()
+		f.add_child(picture)
+		picture.texture=load(LIB+("leo.png" if i<0 else "marcus.png"))
+		picture.position=v(i*.19,.061,-.026)
+		picture.pixel_size=.002
+		picture.modulate=Color("dfd0b1")
+		picture.texture_filter=BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	ball(v(0,.548,-.021),Vector3.ONE*.047,RED,f)
 
 func storefront():

@@ -702,8 +702,6 @@ func ceremony(dt):
 func porch():
 	stage.door.rotation_degrees.y=101*smoothstep(0,1.1,clock)
 	cam.fov=lerpf(57,36,smoothstep(0,7,clock))
-	for j in 2:
-		stage.hinges[j].rotation_degrees.y=(1-2*j)*71*smoothstep(1.62+j*.19,2.34+j*.19,clock)
 	if clock>1.65:
 		if beat==0:
 			beat=1
@@ -713,17 +711,14 @@ func porch():
 				stage.visitors.append(man)
 				man.scale=Vector3(1.09,1.136,1.09)
 		var time=clock-1.65
-		var z=18.41-minf(1.05,time*1.21)-maxf(0,time-.86)*1.13
+		var z=17.82-minf(.46,time*.55)-maxf(0,time-.86)*1.13
 		var x=lerpf(.74,.57,clampf(time/6.,0,1))
 		for j in 2:
 			var man=stage.visitors[j]
 			var k=sin(time*6+j*2)
-			man.position=v(x*(2*j-1),-.69+.69*smoothstep(0,.84,time)+.037*abs(k),z+j*.28)
+			man.position=v(x*(2*j-1),.037*abs(k),z+j*.28)
 			man.rotation_degrees=Vector3(0,k*4,k*2)
-			man.get_node("Left").rotation_degrees.x=k*18
-			man.get_node("Right").rotation_degrees.x=-k*18
-			man.get_node("Sleeve-1").rotation_degrees.x=-4-k*12
-			man.get_node("Sleeve1").rotation_degrees.x=-4+k*12
+			stage.cast.walk(man,k)
 		fx.set_shader_parameter("stress",time*.13)
 	if clock>=8.33:go("black")
 

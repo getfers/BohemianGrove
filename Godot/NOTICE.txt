@@ -1,8 +1,38 @@
 Bohemian Grove - Last Refill
 Game engine: Godot Engine 4.5.1. https://godotengine.org/license/
 Open the Credits screen in the game to read the engine and third-party notices.
-Game fiction, procedural sound, environments, clothing and materials by the Last Refill project.
-Head geometry adapted from MakeHuman CC0 1.0 base mesh and male macro targets (Manuel Bastioni, Data Collection AB, Joel Palmius and Jonas Hauquier).
-https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482
-https://creativecommons.org/publicdomain/zero/1.0/
+Original game fiction, sound design and scene direction by the Last Refill project.
 No voice acting or recordings of real ceremonies are used.
+
+Third-party 3D models and textures in res://library/
+CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+
+3D Valley — https://3dvalley.com/library
+Rigged characters and props selected from these CC0 packs.
+Katcho, Free PSX Characters — Henry
+StephanRobertGames, PSX Characters — Ordinary Man, Adult Man and Young Man
+Kay Lousberg, KayKit Skeletons and Adventurers — Rogue hood, cape and Mage vestment
+GGBotNet, PSX Style Cars — Car and Car2
+Riley Brown (rileyb3d) — Coffee Mug
+The original models were adapted for the game. Some were split by surface, reposed, rescaled or retextured. The missing-person photos were rendered from the character rigs.
+
+Poly Haven — https://polyhaven.com/license
+Fir Tree 01 — Rob Tuytel, Rico Cilliers (https://polyhaven.com/a/fir_tree_01)
+Fern 02 — Rob Tuytel, Rico Cilliers (https://polyhaven.com/a/fern_02)
+Metasequoia Bark — Charlotte Baglioni (https://polyhaven.com/a/metasequoia_bark)
+Forest Ground 04 — Rob Tuytel, Rico Cilliers (https://polyhaven.com/a/forest_ground_04)
+Asphalt 02 — Rob Tuytel (https://polyhaven.com/a/asphalt_02)
+Dark Wooden Planks — Amal Kumar (https://polyhaven.com/a/dark_wooden_planks)
+Denim Fabric — Rob Tuytel (https://polyhaven.com/a/denim_fabric)
+Mossy Rock — Rob Tuytel (https://polyhaven.com/a/mossy_rock)
+Street Lamp 01 — Josh Dean (https://polyhaven.com/a/street_lamp_01)
+Rock Moss Set 01 — Kless Gyzen (https://polyhaven.com/a/rock_moss_set_01)
+Wooden Table 02 — Serhii Khromov (https://polyhaven.com/a/wooden_table_02)
+Forest Ground 03 — Rob Tuytel (https://polyhaven.com/a/forrest_ground_03)
+Grey Plaster — Rob Tuytel (https://polyhaven.com/a/grey_plaster)
+Metal Plate — Rob Tuytel (https://polyhaven.com/a/metal_plate)
+Leather White — Rob Tuytel (https://polyhaven.com/a/leather_white)
+Laminate Floor — Dario Barresi, Dimitrios Savva (https://polyhaven.com/a/laminate_floor)
+Vintage Flashlight — Omar M. El-Safy (https://polyhaven.com/a/vintage_flashlight)
+Vintage Oil Lamp — Monsta3D (https://polyhaven.com/a/vintage_oil_lamp)
+Bar Chair Round 01 — Dairon Sanchez (https://polyhaven.com/a/bar_chair_round_01)

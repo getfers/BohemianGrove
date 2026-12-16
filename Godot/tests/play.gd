@@ -13,6 +13,14 @@ func check(ok,msg):
 		failures+=1
 		push_error("FAIL "+msg+" in "+g.state+" at "+str(g.feet)+" node "+g.node_id)
 
+func has_veil(person):
+	for mesh in person.find_children("*","MeshInstance3D",true,false):
+		if mesh.skin==null or mesh.mesh.get_surface_count()<3:continue
+		if mesh.mesh.surface_get_material(2).resource_name!="Veil":return false
+		var m=mesh.get_active_material(2)
+		return m is StandardMaterial3D and m.albedo_color==Color.BLACK and m.shading_mode==BaseMaterial3D.SHADING_MODE_UNSHADED
+	return false
+
 func shot(tag):
 	if not shots or branch!=0:return
 	g.refresh()
@@ -124,6 +132,14 @@ func run():
 		dialogue()
 		g.tick(.04)
 		await shot("trail")
+		if shots:
+			g.pitch=-39
+			g.yaw=-51
+			g.pose(.1,true)
+			await shot("branches")
+			g.pitch=0
+			g.yaw=29
+			g.pose(.1,true)
 		for z in range(4,421,4):
 			move_to(g.stage.path_x(z),z)
 			if g.node_id!="":dialogue()
@@ -133,10 +149,16 @@ func run():
 		check(g.first and g.second and g.dressed and g.hover=="join","robe and row")
 		g.press(KEY_E)
 		check(g.state=="ritual","ceremony")
+		check(has_veil(g.stage.witness),"witness face mask")
 		for i in 115:
 			g.tick(1.)
 			if i==75:await shot("ritual")
-			if i==108:await shot("witness")
+			if i==108:
+				await shot("witness")
+				if shots and branch==0:
+					var light=g.stage.lamp(g.cam.position,0xffffff,4,4.)
+					await shot("veil_lit")
+					light.free()
 		check(g.node_id==("caughtWord" if branch==0 else "caughtShoe"),"dialogue callback")
 		dialogue()
 		check(g.state=="hunt" and g.stage.offering.visible,"chase")
@@ -163,6 +185,7 @@ func run():
 		g.tick(6.)
 		await shot("porch")
 		check(g.stage.visitors.size()==2,"visitors")
+		for visitor in g.stage.visitors:check(has_veil(visitor),"visitor face mask")
 		g.tick(3.)
 		g.tick(4.)
 		check(g.state=="credits","credits")

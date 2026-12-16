@@ -17,7 +17,7 @@ var guards=[]
 var bushes=[]
 var plates=[]
 var visitors=[]
-var hinges=[]
+
 var friend
 var sedan
 var owl
@@ -46,13 +46,13 @@ func group(p=Vector3.ZERO,parent=null):
 	return t
 
 static var maps={}
-const TYPES=["plaster","bark","water","stone","laminate","wood","fabric","asphalt","steel","leather","hair","siding","needles","fern"]
+
 const TILING=[.49,.54,.32,.4,1.3,.58,2.4,.27,.68,2.3,4.4,.415,.68,1.]
 const RELIEF=[.1,.77,.32,.58,.085,.28,.053,.39,.026,.067,.088,.18,.39,0.]
 
 func texture_for(kind):
 	if not maps.has(kind):
-		var raw=FileAccess.get_file_as_bytes("res://generated/"+TYPES[kind]+".texbin")
+		var raw=FileAccess.get_file_as_bytes("res://generated/water.texbin")
 		var img=Image.create_from_data(256,256,false,Image.FORMAT_RGB8,raw)
 		img.convert(Image.FORMAT_RGBA8)
 		img.generate_mipmaps()
@@ -78,12 +78,18 @@ func paint(c,kind=0):
 		m.emission=col(c)
 		m.emission_energy_multiplier=1.35
 	else:
-		var tile=4 if kind==13 else 13 if kind==14 else kind
+		var tile=4 if kind==13 else 12 if kind==15 else kind
 		m=ShaderMaterial.new()
 		m.shader=SURFACE
 		m.set_shader_parameter("pigment",col(c))
 		m.set_shader_parameter("kind",kind)
-		m.set_shader_parameter("maps",texture_for(tile))
+		if PHOTO.has(kind):
+			var base=LIB+PHOTO[kind]
+			m.set_shader_parameter("photo",true)
+			m.set_shader_parameter("diffuse_map",load(base+"_Diffuse.jpg"))
+			m.set_shader_parameter("normal_map",load(base+"_nor_gl.jpg"))
+			m.set_shader_parameter("rough_map",load(base+"_Rough.jpg"))
+		else:m.set_shader_parameter("maps",texture_for(tile))
 		m.set_shader_parameter("frequency",TILING[tile])
 		m.set_shader_parameter("bump",RELIEF[tile])
 		if env and env.fog_density>=.014:
@@ -227,55 +233,82 @@ var cast=preload("res://cast.gd").new()
 func human(p,angle=0,style="marcus",parent=null):
 	return cast.make(self,p,angle,style,parent)
 
+const PHOTO={0:"grey_plaster",8:"metal_plate",9:"leather_white",13:"laminate_floor",1:"metasequoia_bark",3:"mossy_rock",5:"dark_wooden_planks",6:"denim_fabric",7:"asphalt_02",11:"dark_wooden_planks",12:"forest_ground_04",15:"forrest_ground_03"}
+const LIB="res://library/"
+static var catalog={}
+static var skins={}
+
+func packed(id):
+	if not catalog.has(id):catalog[id]=load(LIB+id+".glb")
+	return catalog[id]
+
+func material(id):
+	if skins.has(id):return skins[id]
+	var m=StandardMaterial3D.new()
+	m.texture_filter=BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS
+	m.cull_mode=BaseMaterial3D.CULL_DISABLED
+	m.metallic_specular=.22
+	if id in ["twig","fern_02"]:
+		m.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+		m.alpha_scissor_threshold=.32
+		m.albedo_texture=load(LIB+id+"_Diffuse.png")
+		m.backlight_enabled=true
+		m.backlight=Color(.13,.18,.1)
+	elif id=="lantern_glass":
+		m.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+		m.albedo_color=Color(1.,.69,.34,.19)
+		m.roughness=.15
+	elif id in ["lantern_flame","bulb"]:
+		m.emission_enabled=true
+		m.emission=Color("ffb050")
+		m.emission_energy_multiplier=3.1
+		m.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+	else:m.albedo_texture=load(LIB+id+"_Diffuse.jpg")
+	if ResourceLoader.exists(LIB+id+"_nor_gl.jpg"):
+		m.normal_enabled=true
+		m.normal_texture=load(LIB+id+"_nor_gl.jpg")
+		m.roughness_texture=load(LIB+id+"_Rough.jpg")
+		m.roughness_texture_channel=BaseMaterial3D.TEXTURE_CHANNEL_RED
+	skins[id]=m
+	return m
+
+const FINISHES={
+	"wooden_table_02":["wooden_table_02"],"rock":["rock_moss_set_01"],
+	"lamp":["lamp","lamp"],"stool":["stool"],
+	"lantern":["lantern_glass","lantern","lantern_flame"],
+	"street_lamp_01":["street_lamp_01","lantern_glass","bulb"]
+}
+
+func asset(id,p,parent=null):
+	var t=packed(id).instantiate()
+	(parent if parent else self).add_child(t)
+	t.position=p
+	if FINISHES.has(id):
+		var mesh=t.find_children("*","MeshInstance3D")[0]
+		for i in FINISHES[id].size():mesh.set_surface_override_material(i,material(FINISHES[id][i]))
+	return t
+
 func vehicle(p,angle,suv):
 	var t=group(p)
 	t.rotation_degrees.y=angle
-	cast.stage=self
-	var coat=0x323340 if suv else 0x383740
-	var roof=1.732 if suv else 1.49
-	var offset=.339 if suv else .135
-	var length=1.84 if suv else 1.521
-	var top=1.548 if suv else .984
-	cast.rings(t,[[.267,.882,2.218],[.335,.944,2.39],[.49,.986,2.441],[.719,.994,2.424],[.794,.968,2.414],[.878,.942,2.314],[.926,.925,1.888],[.962,.913,1.66]],coat,0,8,56)
-	cast.rings(t,[[.867,.921,length+.08,offset],[.955,.922,length,offset],[roof-.077,.777,top,offset+.109],[roof-.018,.743,top-.116,offset+.109]],0x151d27,0,8,48)
-	cast.rings(t,[[roof-.086,.786,top+.018,offset+.109],[roof-.033,.769,top-.026,offset+.109],[roof,.657,top-.156,offset+.109]],coat,0,8,48)
-	cast.rings(t,[[.411,.995,2.443],[.489,.999,2.455],[.517,.996,2.437]],0x171820,0,8,48)
-	for i in [-1,1]:
-		for j in [-1,1]:
-			var a=Vector3(i*.884,.92,offset+length*j*.925)
-			var b=Vector3(i*.731,roof-.054,offset+.109+top*j*.883)
-			var pillar=box((a+b)*.5,v(.092,.083,a.distance_to(b)),coat,t,8)
-			pillar.look_at(t.to_global(b))
-		ball(v(i*1.012,1.046,1.08),v(.311,.136,.214),coat,t,8)
-		box(v(i*.858,(roof+.91)*.5,-offset),v(.065,roof-.93,.132),coat,t,8).rotation.z=i*.241
-		box(v(i*.87,.74,-2.216),v(.095,.143,.208),0x6c170d,t,4)
-	for i in [-1,1]:
-		box(v(.952*i,.913,0),v(.038,.024,3.8),0xa7a29a,t)
-		box(v(.992*i,.549,0),v(.012,.036,2.18),0x636164,t,8)
-		box(v(.598*i,.716,2.377),v(.442,.15,.154),CREAM if suv else 0x454954,t,4 if suv else 0)
-		box(v(.598*i,.721,-2.35),v(.433,.141,.182),0x8d1c12,t,4 if suv else 0)
-		if suv:
+	var car=asset("car" if suv else "car2",Vector3.ZERO,t)
+	if suv:car.rotation.y=PI
+	for mesh in car.find_children("*","MeshInstance3D"):
+		var paintwork=mesh.mesh.surface_get_material(0).duplicate()
+		paintwork.texture_filter=BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS
+		paintwork.albedo_color=Color("81899c") if not suv else Color("737677")
+		paintwork.metallic=.23
+		paintwork.roughness=.28
+		mesh.material_override=paintwork
+	if suv:
+		for i in [-1,1]:
 			var l=SpotLight3D.new()
 			t.add_child(l)
-			l.position=v(.65*i,.73,2.54)
+			l.position=v(.617*i,.67,2.14)
 			l.rotation_degrees.x=-7
 			l.spot_range=18
 			l.spot_angle=24
 			l.light_energy=3.9
 			l.light_volumetric_fog_energy=.8
 			shadows(l)
-		else:
-			var hinge=group(v(1.01,0,i*1.35),t)
-			hinges.append(hinge)
-			box(v(-.029,.659,-i*.63),v(.045,.5,1.24),coat,hinge,8)
-			box(v(-.147,1.164,-i*.626),v(.037,.447,1.078),0x151d27,hinge,8).rotation.z=.265
-			box(v(.014,.819,-i*1.01),v(.043,.047,.22),0xb2a693,hinge)
-		for j in [-1,1]:
-			rod(v(.938*i,.37,j*1.55),.742,.236,DARK,t).rotation_degrees.z=90
-			rod(v(1.067*i,.37,j*1.55),.432,.027,0x575559,t,8).rotation_degrees.z=90
-			for k in 6:
-				var a=k*PI/6.
-				box(v(1.085*i,.37,j*1.55),v(.012,.389,.036),0xaaa79c,t,8).rotation.x=a
-			rod(v(1.094*i,.37,j*1.55),.14,.033,0x423e3d,t,8).rotation.z=PI/2
-	for j in 4:box(v(0,.535+j*.079,2.421),v(.714,.025,.059),0x969da4,t)
 	return t

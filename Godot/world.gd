@@ -5,69 +5,80 @@ const GATE=-138.0
 func path_x(z):
 	return 0. if z<=0 or z>=END else 8*sin(z*PI/42)+3*sin(z*PI/21)
 
-func batch(geometry,c,kind,matrices):
+func batch(id,matrices):
 	if matrices.is_empty():return
 	var m=MultiMesh.new()
 	m.transform_format=MultiMesh.TRANSFORM_3D
-	m.mesh=QuadMesh.new() if kind==14 else geo(geometry)
+	if id=="box":m.mesh=geo(id)
+	else:
+		var scene=packed(id).instantiate()
+		m.mesh=scene.find_children("*","MeshInstance3D")[0].mesh
+		scene.free()
 	m.instance_count=matrices.size()
 	for i in matrices.size():m.set_instance_transform(i,matrices[i])
 	var n=MultiMeshInstance3D.new()
 	n.multimesh=m
-	n.material_override=paint(c,kind)
-	if kind in [0,14]:n.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	if id=="box":n.material_override=paint(0x1b1b20,8)
+	elif id=="fern":
+		n.material_override=material("fern_02")
+		n.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		n.visibility_range_end=48
+	else:
+		# Fir C has bark, needle cards, dry limbs and a UV-less trunk.
+		for i in [0,2,3]:m.mesh.surface_set_material(i,paint(0x99745c,1))
+		m.mesh.surface_set_material(1,material("twig"))
+		n.visibility_range_end=79
 	add_child(n)
 
 func trees(start,mode=0):
-	var trunks=[]
-	var roots=[]
-	var cover=[]
-	var leaves=[]
-	for j in 66:
+	var trees_in_cell=[]
+	var ferns=[]
+	for j in 51:
 		var s=start+rng.randf()*28
 		var side=1 if j%2==0 else -1
-		var p=v(path_x(s)+side*rng.randf_range(5.1,34),0,s)
+		var p=v(path_x(s)+side*rng.randf_range(4.31,29),0,s)
 		if mode==1:
 			if abs(s-GATE)<6:continue
 			p=v(s,0,-6+side*rng.randf_range(10,31))
 		if mode==2:p=v(side*rng.randf_range(29,48),0,s)
 		if mode==3:p=v(rng.randf_range(-32,32),0,s)
-		var w=rng.randf_range(1.46,3.54)
-		var h=rng.randf_range(36,74)
-		trunks.append(Transform3D(Basis.from_scale(Vector3(w,h,w)),p+Vector3.UP*h*.499))
-		roots.append(Transform3D(Basis.from_scale(Vector3(w*1.52,4,w*1.44)),p+Vector3.UP*1.92))
-		for q in 11:
-			var size=rng.randf_range(3.,7.)
-			cover.append(Transform3D(Basis.from_scale(Vector3(size,size*.74,1.)).rotated(Vector3.UP,q*2.39),p+Vector3.UP*rng.randf_range(8.,23.)))
-	for j in 166:
+		var size=rng.randf_range(1.13,2.38)
+		var scale_tree=Vector3(size*1.29,size*rng.randf_range(1.03,1.43),size*1.29)
+		if j%4==0:scale_tree=Vector3(.94,.31+rng.randf()*.36,.94)
+		var turn_tree=Basis(Vector3.UP,rng.randf_range(0,TAU))
+		trees_in_cell.append(Transform3D(turn_tree*Basis.from_scale(scale_tree),p))
+	for j in 131:
 		var s=start+rng.randf()*28
 		var side=1 if j%2==0 else -1
-		var p=v(path_x(s)+side*rng.randf_range(2.42,12),.068,s)
+		var p=v(path_x(s)+side*rng.randf_range(2.42,12),.018,s)
 		if mode==1:p=v(s,0,-6+side*rng.randf_range(6.7,14))
 		if mode==2 or mode==3:p=v(side*rng.randf_range(29,40),0,s)
-		var h=rng.randf_range(.33,1.27)
-		for a in 7:
-			var rot=Basis(Vector3.UP,a*2.39)*Basis(Vector3.RIGHT,rng.randf_range(.22,1.21))
-			leaves.append(Transform3D(rot*Basis.from_scale(Vector3(.55*h,h,1.)),p+rot.y*h*.44))
-		if j==82:
-			batch("fern",0x345339,14,leaves)
-			leaves=[]
-	batch("fern",0x51673c,14,leaves)
-	batch(.48,0x773e2c,1,trunks)
-	batch(.582,0x633924,1,roots)
-	batch("fern",0x28422b,14,cover)
+		var h=rng.randf_range(1.1,3.54)
+		ferns.append(Transform3D(Basis(Vector3.UP,j*2.39).scaled(Vector3.ONE*h),p))
+	batch("fern",ferns)
+	if mode==0:
+		for j in 8:
+			var z=start+j*3.5
+			var x=path_x(z)+(5.92+1.23*sin(z*1.72))*(1 if j%2==0 else -1)
+			var sapling=Vector3(.611,.193+.055*sin(z),.611)
+			trees_in_cell.append(Transform3D(Basis(Vector3.UP,z)*Basis.from_scale(sapling),v(x,-.04,z)))
+	batch("fir",trees_in_cell)
+	if mode==0:
+		for j in 6:
+			var z=start+4.32*j
+			var rock=asset("rock",v(path_x(z)+(3.73+.89*sin(z))*(1 if j%2==0 else -1),.01,z))
+			rock.rotation.y=z
+			rock.scale=Vector3.ONE*(.53+.31*sin(z*4))
 
 func bush(p):
 	bushes.append(p)
-	var fronds=[]
-	for i in 39:
+	var ferns=[]
+	for i in 26:
 		var a=i*2.399
-		var h=rng.randf_range(.43,.73) if sin(a)<-.15 and cos(a)>-.43 else rng.randf_range(.92,1.39)
+		var h=rng.randf_range(1.59,2.84) if sin(a)<-.15 and cos(a)>-.43 else rng.randf_range(3.6,5.3)
 		var base=p+v(sin(a)*1.6,0,cos(a)*1.6)
-		for j in 7:
-			var rot=Basis(Vector3.UP,j*2.399+a)*Basis(Vector3.RIGHT,.15+.135*j)
-			fronds.append(Transform3D(rot*Basis.from_scale(Vector3(h*.53,h*1.07,1.)),base+rot.y*h*.523))
-	batch("fern",0x507039,14,fronds)
+		ferns.append(Transform3D(Basis(Vector3.UP,a).scaled(Vector3.ONE*h),base))
+	batch("fern",ferns)
 
 func tower(p):
 	var t=group(p)
@@ -94,13 +105,9 @@ func tower(p):
 	l.light_volumetric_fog_energy=16.
 
 func lantern(p):
-	box(p-Vector3.UP*.876,v(.076,1.77,.079),WOOD)
-	box(p,v(.207,.343,.196),0xffb54a,null,4)
-	box(p+Vector3.UP*.19,v(.245,.061,.245),DARK)
-	lamp(p,FIRE,7.5,2.6)
-	for i in [-1,1]:
-		for j in [-1,1]:rod(p+v(i*.107,0,j*.102),.019,.37,DARK)
-	cone(p+Vector3.UP*.221,.39,.151,.21,1,0x3c3530,null,8)
+	box(p-Vector3.UP*1.04,v(.083,1.53,.087),WOOD)
+	asset("lantern",p-Vector3.UP*.286).scale=Vector3.ONE*.77
+	lamp(p,FIRE,8.5,3.8)
 
 func guard(p):
 	var l=SpotLight3D.new()
@@ -139,7 +146,7 @@ func perimeter():
 	sky(0x0b1628,0x627598,.021,.22)
 	moon.light_energy=.17
 	tower(v(GATE+1,0,11))
-	box(v(-69,-.11,0),v(240,.22,90),0x554435,null,12)
+	box(v(-69,-.11,0),v(240,.22,90),0x554435,null,15)
 	box(v(GATE,.009,0),v(7,.017,90),0x45444b,null,7)
 	for j in range(-6,1):trees(j*28,1)
 	var bars=[]
@@ -152,7 +159,7 @@ func perimeter():
 		for y in [2.85,1.25 if gap else .31]:
 			bars.append(Transform3D(Basis.from_scale(Vector3(1,.083,.115)),v(i,y,0)))
 		if i%22==0 and not gap:lantern(v(i,1.8,-.25))
-	batch("box",0x1b1b20,0,bars)
+	batch("box",bars)
 	for i in [-1,1]:
 		box(v(GATE+4*i,2,0),v(.83,4,.83),0x665145)
 		pool(v(GATE+4*i,3.79,-.87),0xffcc79,10,4.1,48)
@@ -176,7 +183,7 @@ func perimeter():
 func grove():
 	sky(0x101f34,0x647da3,.016,.236)
 	moon.light_energy=.17
-	box(v(0,-.116,END/2.-1),v(126,.228,END+18),0x39402d,null,12)
+	box(v(0,-.116,END/2.-1),v(126,.228,END+18),0x39402d,null,15)
 	for z in range(0,int(END),28):trees(z)
 	for z in range(0,int(END),4):
 		var a=v(path_x(z),0,z)
@@ -240,10 +247,17 @@ func shrine():
 		ball(v(i*1.46,9.368,-2.166),v(3.74,.897,1.175),moss,owl,3).rotation_degrees.z=i*23
 		for j in 5:cone(v(i*(2.43+.426*j),.01,-1.21),.758,6.76-j*.3,.18,1.5,moss if j%2==0 else stone,owl,3)
 	cone(v(0,6.437,-2.44),.122,2.15,13,1.28,stone,owl,3)
-	for j in 51:
-		var y=rng.randf_range(1.1,6.94)
-		var x=rng.randf_range(-2.27,2.27)
-		ball(v(x,y,-2.75+y*.11+x*x*.105),v(rng.randf_range(.3,1.28),.652,.427),moss if j%4==0 else stone,owl,3)
+	for j in 24:
+		var y=rng.randf_range(.34,6.94)
+		var x=rng.randf_range(-2.59,2.59)
+		var ledge=asset("rock",v(x,y,-2.62+y*.107+x*x*.105),owl)
+		ledge.scale=Vector3(rng.randf_range(.55,1.08),.637,.46)
+		ledge.rotation.y=rng.randf()*TAU
+	for i in [-1,1]:
+		for j in 8:
+			var boulder=asset("rock",v(i*rng.randf_range(9.,23.),0,z+rng.randf_range(35.,44.)))
+			boulder.scale=Vector3.ONE*rng.randf_range(1.44,4.27)
+			boulder.rotation.y=rng.randf()*TAU
 	flame(v(0,1.21,z+35.89),2.15)
 	lake_fire=shadows(lamp(v(0,4,z+34),0xff7834,21,12.4))
 	lake_fire.light_volumetric_fog_energy=2.57
@@ -257,7 +271,7 @@ func shrine():
 			var p=v(i*[1.94,7,9][j],1.81,z+[0,6,34][j])
 			rod(p-Vector3.UP*.91,.103,1.87,WOOD)
 			flame(p,.393)
-			if j==0:shadows(lamp(p,FIRE,9,2.71))
+			if j==0:shadows(lamp(p,FIRE,9,2.26))
 			else:lamp(p,FIRE,9,3.8)
 	friend=human(v(-.994,0,z+.855),180,"white")
 	for x in [-4,-6]:carry.append(human(v(x,0,z+6),180,"hood"))
@@ -268,12 +282,12 @@ func shrine():
 	offering=flame(v(0,.83,0),.97,raft)
 	lamp(v(0,1,0),FIRE,12,6,offering)
 	lamp(v(-2.87,2.34,z+4.41),0xff8e45,7,2.17)
-	shadows(lamp(v(.36,1.37,z+.75),0xffc48a,2.4,.087))
+	shadows(lamp(v(1.92,1.46,z+2.64),0xff8a37,4.9,3.47))
 	offering.hide()
 
 func animate(t,dt):
-	if friend and friend.has_node("Head"):
-		friend.get_node("Head").rotation_degrees=Vector3(2*sin(t*1.9),4*sin(t*.71),2*cos(t*.62))
+	if friend:
+		cast.idle(friend,t)
 	for f in fires:
 		f.scale.y=f.scale.x*(.97+.11*sin(t*13+f.position.z)+.094*sin(t*21+f.position.x))
 		f.rotate_y(dt*.6)
