@@ -4,7 +4,44 @@ using System.IO;
 using static SetBuilder;
 public sealed partial class NightStory
 {
-    bool testing;
+    bool testing,bootCheck;
+    static int introLines;
+    static FullScreenMode startupWindow;
+    static Vector2Int startupSize;
+
+    // Run the real display startup, dialogue clock and scene transition, without
+    // the accelerated test's screen flags or manual scene changes.
+    IEnumerator CheckStartup()
+    {
+        AudioListener.volume=0;
+        yield return new WaitForSecondsRealtime(1);
+        if(act==0){
+            failed=false;introLines=0;
+            startupWindow=Screen.fullScreenMode;
+            startupSize=new Vector2Int(Screen.width,Screen.height);
+            Verify(startupWindow!=FullScreenMode.ExclusiveFullScreen||PlayerPrefs.HasKey("displayRevision"),"legacy exclusive");
+            BeginIntro();
+            Pause(true);
+            yield return new WaitForSecondsRealtime(.6f);
+            Verify(talk.Current=="intro0"&&paused,"intro paused");
+            Pause(false);
+            float deadline=Time.realtimeSinceStartup+60;
+            while(Time.realtimeSinceStartup<deadline){
+                if(talk.Current=="intro"+introLines){
+                    Debug.Log("CHECK "+talk.Current);
+                    introLines++;
+                }
+                yield return null;
+            }
+            Debug.LogError("CHECK startup timed out");
+            Application.Quit(1);
+        }else{
+            Verify(introLines==4&&scene==Scene.Diner&&talk.Current=="diner","intro to diner");
+            Verify(startupWindow==Screen.fullScreenMode&&startupSize==new Vector2Int(Screen.width,Screen.height),"window unchanged");
+            Debug.Log("CHECK startup success="+!failed);
+            Application.Quit(failed?1:0);
+        }
+    }
     static bool failed;
     static float elapsed;
     static string Output=>Path.GetDirectoryName(Application.dataPath);
@@ -54,7 +91,7 @@ public sealed partial class NightStory
     }
     IEnumerator CheckPlayer()
     {
-        if(System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-english")>=0)talk.Load("en");
+        talk.Load(System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-english")>=0?"en":"ru");
         var before=elapsed;
         yield return null;
         yield return null;
@@ -67,6 +104,17 @@ public sealed partial class NightStory
             page=1;yield return Capture("settings");page=0;
             foreach(string k in new[]{"wind","horn","chant","fire","idle","suv","diner","tick"})
                 Verify(Resources.Load<AudioClip>("Audio/"+k)!=null,k);
+            BeginIntro();
+            for(int i=0;i<4;i++){
+                string id="intro"+i;
+                Verify(talk.Current==id,"expected "+id);
+                if(talk.Current!=id)break;
+                talk.Tick(1.3f);elapsed+=1.3f;
+                if(i==0)yield return Capture("intro");
+                for(int f=0;f<500 && talk.Current==id;f++){talk.Tick(.05f);elapsed+=.05f;}
+            }
+            Verify(card=="place"&&!talk.Active,"intro location card");
+            elapsed+=cardTime;
         }else if(act==1){
             talk.Tick(1);talk.Tick(1);
             yield return Capture("diner");

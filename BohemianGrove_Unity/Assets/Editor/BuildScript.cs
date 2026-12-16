@@ -50,8 +50,10 @@ public static class BuildScript
         PlayerSettings.SplashScreen.show=false;
         PlayerSettings.companyName="getfers";
         PlayerSettings.productName="Bohemian Grove - Last Refill Unity";
-        PlayerSettings.bundleVersion="2.0.0";
-        PlayerSettings.fullScreenMode=FullScreenMode.ExclusiveFullScreen;
+        PlayerSettings.bundleVersion="2.0.1";
+        PlayerSettings.fullScreenMode=FullScreenMode.FullScreenWindow;
+        PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.StandaloneWindows64,false);
+        PlayerSettings.SetGraphicsAPIs(BuildTarget.StandaloneWindows64,new[]{GraphicsDeviceType.Direct3D11,GraphicsDeviceType.Direct3D12});
         PlayerSettings.defaultIsNativeResolution=true;
         PlayerSettings.resizableWindow=true;
         PlayerSettings.colorSpace=ColorSpace.Gamma;

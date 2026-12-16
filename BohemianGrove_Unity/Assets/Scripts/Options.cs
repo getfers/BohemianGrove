@@ -17,7 +17,8 @@ public sealed partial class NightStory
     void InitializeOptions()
     {
         testing=System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-groveTest")>=0;
-        if(testing)Application.runInBackground=true;
+        bootCheck=System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-groveBootCheck")>=0;
+        if(testing||bootCheck)Application.runInBackground=true;
         var native=new Vector2Int(Screen.currentResolution.width,Screen.currentResolution.height);
         sizes=Screen.resolutions.Select(r=>new Vector2Int(r.width,r.height))
             .Where(s=>s.x>=1024 && s.y>=640).Append(native).Append(new Vector2Int(1280,720))
@@ -27,20 +28,60 @@ public sealed partial class NightStory
         if(resolution<0)resolution=System.Array.IndexOf(sizes,native);
         limit=Clamp(PlayerPrefs.GetInt("limit",1),0,4);
         sync=PlayerPrefs.GetInt("sync",0)!=0;
-        mode=Clamp(PlayerPrefs.GetInt("mode",0),0,2);
+        mode=Clamp(PlayerPrefs.GetInt("mode",1),0,2);
+        // Versions before 2.0.1 wrote exclusive mode even if it never succeeded.
+        if(mode==0&&!PlayerPrefs.HasKey("displayRevision"))mode=1;
         FirstPersonRig.Fov=PlayerPrefs.GetFloat("fov",69);
         FirstPersonRig.Sensitivity=PlayerPrefs.GetFloat("sensitivity",1);
         if(testing)AudioListener.pause=true;
         AudioListener.volume=PlayerPrefs.GetFloat("volume",.78f);
-        if(!testing)ApplyDisplay();
+        if(!testing)ApplyFramePacing();
+        if(act==0&&!testing&&!displayInitialized){
+            displayInitialized=true;
+            StartCoroutine(FirstDisplay());
+        }
+    }
+    static bool displayInitialized;
+    System.Collections.IEnumerator FirstDisplay()
+    {
+        // Unity restores the last native window itself. Respect launch flags and avoid
+        // resetting swap chains when changing scenes or changing only the FPS cap.
+        yield return null;
+        yield return null;
+        var args=System.Environment.GetCommandLineArgs();
+        if(!args.Contains("-screen-fullscreen")&&!args.Contains("-screen-width")&&
+            !PlayerPrefs.HasKey("displayRevision")&&Screen.fullScreenMode==FullScreenMode.ExclusiveFullScreen){
+            var desktop=Screen.currentResolution;
+            Debug.Log("DISPLAY migrating old exclusive settings to borderless");
+            Screen.SetResolution(desktop.width,desktop.height,FullScreenMode.FullScreenWindow);
+            yield return null;
+            yield return null;
+        }
+        Debug.Log($"DISPLAY startup {SystemInfo.graphicsDeviceType} {Screen.fullScreenMode} {Screen.width}x{Screen.height}");
+        ReadWindow();
+    }
+    void ReadWindow()
+    {
+        mode=Screen.fullScreenMode==FullScreenMode.ExclusiveFullScreen?0:
+            Screen.fullScreenMode==FullScreenMode.Windowed?2:1;
+        int i=System.Array.IndexOf(sizes,new Vector2Int(Screen.width,Screen.height));
+        if(i>=0)resolution=i;
+    }
+    void ApplyFramePacing()
+    {
+        QualitySettings.vSyncCount=sync?1:0;
+        Application.targetFrameRate=Limits[limit];
     }
     void ApplyDisplay()
     {
         var size=sizes[resolution];
         var window=new[]{FullScreenMode.ExclusiveFullScreen,FullScreenMode.FullScreenWindow,FullScreenMode.Windowed}[mode];
-        Screen.SetResolution(size.x,size.y,window);
-        QualitySettings.vSyncCount=sync?1:0;
-        Application.targetFrameRate=Limits[limit];
+        if(Screen.width!=size.x||Screen.height!=size.y||Screen.fullScreenMode!=window){
+            Debug.Log($"DISPLAY requested {window} {size.x}x{size.y}");
+            Screen.SetResolution(size.x,size.y,window);
+        }
+        ApplyFramePacing();
+        PlayerPrefs.SetInt("displayRevision",1);
         PlayerPrefs.SetInt("width",size.x);PlayerPrefs.SetInt("height",size.y);
         PlayerPrefs.SetInt("limit",limit);PlayerPrefs.SetInt("mode",mode);
         PlayerPrefs.SetInt("sync",sync?1:0);
@@ -116,9 +157,14 @@ public sealed partial class NightStory
         Text(74,288,843,120,T(paused?"pause":"title"),74,new Color(1,.38f,.34f));
         Text(82,537,780,118,T(paused?"controls":"fiction"),16,Color.white);
         if(Button(894,219,358,paused?T("resume"):L("Play","Играть"))){
-            if(paused)Pause(false);else Change(1);
+            if(paused)Pause(false);else BeginIntro();
         }
-        if(Button(894,289,358,L("Settings","Настройки")))page=1;
+        if(Button(894,289,358,L("Settings","Настройки"))){
+            ReadWindow();
+            limit=Clamp(PlayerPrefs.GetInt("limit",1),0,4);
+            sync=QualitySettings.vSyncCount!=0;
+            page=1;
+        }
         if(Button(894,359,364,paused?T("menu"):L("Credits","Авторы"))){
             if(paused){Pause(false);Change(0);}else page=2;
         }

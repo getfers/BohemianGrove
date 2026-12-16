@@ -6,7 +6,7 @@ using static TapeUI;
 public sealed partial class NightStory : MonoBehaviour
 {
     public int act;
-    enum Scene { Title, Diner, House, Gate, Woods, Ceremony, Hunt, Home, Porch, Black, Credits }
+    enum Scene { Title, Intro, Diner, House, Gate, Woods, Ceremony, Hunt, Home, Porch, Black, Credits }
     Scene scene;
     SetBuilder set;
     FearsDialogueManager talk;
@@ -42,7 +42,9 @@ public sealed partial class NightStory : MonoBehaviour
             case 4:Mouse(true);House(true);break;
             default:Title();break;
         }
+        Debug.Log($"STORY scene {act} ({scene}) {talk.Language} {Application.version}");
         if(testing)StartCoroutine(CheckPlayer());
+        if(bootCheck)StartCoroutine(CheckStartup());
     }
     void Change(int index){
         UnityEngine.SceneManagement.SceneManager.LoadScene(index);
@@ -57,6 +59,7 @@ public sealed partial class NightStory : MonoBehaviour
     }
     void Mouse(bool locked)
     {
+        if(testing||bootCheck)return;
         Cursor.lockState=locked?CursorLockMode.Locked:CursorLockMode.None;
         Cursor.visible=!locked;
     }
@@ -84,11 +87,20 @@ public sealed partial class NightStory : MonoBehaviour
         player.Place(Vector3.zero,2,-6);
         player.Eye.fieldOfView=55;
     }
+    void BeginIntro()
+    {
+        if(scene!=Scene.Title)return;
+        scene=Scene.Intro;
+        page=0;
+        Mouse(true);
+        Debug.Log("STORY starting Leo's account");
+        talk.Play("intro0",()=>Card("place",()=>Change(1),3.7f));
+    }
     void StartStory()
     {
         ResetSet(Scene.Diner);
         set.Diner();
-        PlayerPrefs.Save();
+        if(!testing&&!bootCheck)PlayerPrefs.Save();
         Mouse(true);
         promise=lamp=cloth=dressed=false;
         papers=0;
@@ -161,10 +173,10 @@ public sealed partial class NightStory : MonoBehaviour
         }
 #endif
         if(Input.GetKeyDown(KeyCode.Escape)&&page!=0){page=0;return;}
-        if(scene==Scene.Title) {
-            set.Flicker(Time.time);
+        if(scene==Scene.Title||scene==Scene.Intro){
+            if(!paused)set.Flicker(Time.time);
             player.Eye.transform.rotation=Quaternion.Euler(-6+.5f*Sin(Time.time*.28f),2+Sin(Time.time*.17f),0);
-            return;
+            if(scene==Scene.Title)return;
         }
         if(Input.GetKeyDown(KeyCode.Escape)) {Pause(!paused);return;}
         if(paused||testing) return;
@@ -178,6 +190,10 @@ public sealed partial class NightStory : MonoBehaviour
             if(cardTime<=0) {
                 var advance=afterCard; afterCard=null; card=""; fade=.56f; advance?.Invoke();
             }
+            return;
+        }
+        if(scene==Scene.Intro){
+            talk.Tick(dt);
             return;
         }
         if(Outside && scene!=Scene.Gate) set.Flicker(Time.time);

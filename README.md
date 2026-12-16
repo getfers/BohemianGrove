@@ -1,6 +1,10 @@
 # [Download Game / Скачать игру](https://github.com/getfers/BohemianGrove/releases)
 
-## [Download Game / Скачать игру · Unity · Windows x64 · 62.8 MB](https://github.com/getfers/BohemianGrove/releases/download/v2.0/BohemianGrove_Win64.zip)
+## [Download Game / Скачать игру · Unity 2.0.1 · Windows x64 · 62.8 MB](https://github.com/getfers/BohemianGrove/releases/download/v2.0/BohemianGrove_Win64.zip)
+
+**Unity 2.0.1** restores Leo’s text prologue before the diner scene. The game now defaults to DirectX 11 and borderless fullscreen and keeps your display mode between scenes.
+
+**В Unity 2.0.1** перед сценой в закусочной снова можно прочитать рассказ Лео. По умолчанию игра запускается на DirectX 11 в полноэкранном режиме без рамки. При смене сцен режим экрана сохраняется.
 
 **Extract the entire ZIP** and run `BohemianGrove.exe` from the extracted folder. Keep the data folders and DLLs beside it. No Unity installation or account required.
 
@@ -16,9 +20,9 @@ A late breakfast in Monte Rio. A deleted Reddit post. Two friends agree to leave
 
 Поздний завтрак в Монте-Рио. Удалённый пост на Реддите. Два друга договариваются уйти вместе, если хоть один из них скажет «океан». Осмотрите дом Маркуса, пройдите по огням среди секвой и узнайте, что плывёт по озеру ночью.
 
-**Unity edition · v2.0** — Four acts, about 22–25 minutes. English and Russian text with environmental sounds and no spoken dialogue. Your choices change conversations. Returning to the menu resets the story.
+**Unity edition · v2.0.1** — Four acts, about 22–25 minutes. English and Russian text with environmental sounds and no spoken dialogue. Your choices change conversations. Returning to the menu resets the story.
 
-**Версия Unity · v2.0** — Четыре акта, около 22–25 минут. Русский и английский текст, звуки окружения и диалоги без озвучки. Выбор ответов меняет разговоры. Возврат в меню сбрасывает сюжет.
+**Версия Unity · v2.0.1** — Четыре акта, около 22–25 минут. Русский и английский текст, звуки окружения и диалоги без озвучки. Выбор ответов меняет разговоры. Возврат в меню сбрасывает сюжет.
 
 ![Unity diner / Закусочная в Unity](Docs/unity-diner.png)
 

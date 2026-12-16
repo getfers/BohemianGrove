@@ -263,6 +263,38 @@
   ],
   "nodes": [
     {
+      "id": "intro0",
+      "who": "N",
+      "text": "My name's Leo. I was seventeen the summer my mom put the house up for sale.",
+      "next": "intro1",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "intro1",
+      "who": "N",
+      "text": "Marcus lived four doors down. His kitchen window lined up with mine. We used to talk with flashlights.",
+      "next": "intro2",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "intro2",
+      "who": "N",
+      "text": "One blink meant you up? Two meant yeah. Three meant my dad's coming, knock it off.",
+      "next": "intro3",
+      "action": "",
+      "choices": []
+    },
+    {
+      "id": "intro3",
+      "who": "N",
+      "text": "I keep thinking about that last Friday at the diner. There was still time to change our minds.",
+      "next": "",
+      "action": "",
+      "choices": []
+    },
+    {
       "id": "diner",
       "who": "M",
       "text": "Hey, Leo. If I died and you had to unlock my phone, what would you try first?",
